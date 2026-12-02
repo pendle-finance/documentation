@@ -780,8 +780,8 @@ The joint peak `h*` matters because YT and PT can both pay at the same TVL: char
 
 A DIC campaign is **not** fully pre-paid. It runs on a topped-up runway, which keeps a protocol's capital efficient while still guaranteeing solvency.
 
-- **Entry deposit.** Before a campaign may start paying, it must hold at least **20% of the Total budget** (or one epoch's worth, whichever is larger, so even a short campaign is covered for its first epoch). This is the entry ticket that stops a campaign from advertising a rate it has not funded.
-- **Minimum funding required.** At any moment the campaign must hold enough to cover what it has already spent plus the maximum the next epoch could cost. This is the **runway** rule, and it uses the Cap-based worst case so it stays solvent even if TVL runs to the Cap during the coming epoch.
+- **Entry deposit.** Before a campaign may start paying, it must hold **one epoch's ceiling plus 10% of the Total budget**: the most one week can cost at the Funded Cap, plus a margin. It never has to hold more than the Total budget, and near maturity the requirement shrinks to the most the remaining time can cost. This is the entry ticket that stops a campaign from advertising a rate it has not funded.
+- **Minimum funding required.** At any moment the campaign must hold what it has already paid out and owes, plus the same runway: one epoch's ceiling plus 10% of the Total budget (capped at the most the time left to maturity can cost), and never more than the Total budget in all. The epoch ceiling uses the Cap-based worst case, so the campaign stays solvent even if TVL runs to the Cap during the coming epoch.
 - **Top-ups.** A protocol can add reward tokens at any time, including through a shareable public deposit link that requires only a connected wallet.
 - **Auto pause / resume.** If holdings fall below the minimum funding required, the campaign automatically **pauses** and stops accruing rewards; a top-up brings it back. A campaign can also be paused if its on-chain SY cap and the campaign's Cap fall out of sync, or manually by an operator.
 
@@ -824,7 +824,7 @@ At `h* = $75M` (75% of the way to the End Target):
 Total budget ≈ $75M × 3.00% × (70 / 365) ≈ $431,500  (in reward-token value)
 ```
 
-So the protocol must commit roughly **$431.5k** of the reward token for the full campaign, deposit at least **~$86k** (20%) before it can go live, and keep at least one epoch's ceiling (~**$43k/week**) of runway on hand as the campaign runs. Early depositors enjoy the full 5% PT sweetener while the pool is small; as liquidity approaches the End Target the PT reward fades and the YT reward climbs to its 2% maximum.
+So the protocol must commit roughly **$431.5k** of the reward token for the full campaign, deposit at least **~$86k** (one epoch's ceiling of ~$43k plus 10% of the budget, ~$43k) before it can go live, and keep that same runway on hand, on top of what it has paid out, as the campaign runs. Early depositors enjoy the full 5% PT sweetener while the pool is small; as liquidity approaches the End Target the PT reward fades and the YT reward climbs to its 2% maximum.
 
 ## Parameters at a Glance
 
@@ -838,7 +838,7 @@ So the protocol must commit roughly **$431.5k** of the reward token for the full
 | **`rewardTokenPerSy`** | The SY → reward-token conversion, pinned at creation. |
 | **Maturity (weeks)** | Campaign duration, from start to the market's maturity. |
 | **Total budget** | Reward tokens needed to honour the worst case up to the Cap (derived from the Cap). |
-| **Minimum funding required** | Reward tokens the campaign must hold right now to keep paying (spent-to-date + next epoch's ceiling, with a 20%-of-budget entry floor). |
+| **Minimum funding required** | Reward tokens the campaign must hold right now to keep paying (paid out and owed to date + next epoch's ceiling + 10% of the Total budget, never more than the Total budget). |
 
 ---
 
