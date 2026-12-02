@@ -11127,8 +11127,8 @@ const walletClient = createWalletClient({
 });
 
 // 2. Agent. Re-use a persisted private key in production; for first-time
-//    setup, `Agent.create(walletClient)` derives one deterministically from
-//    a root signature so users don't have to babysit an extra secret.
+//    setup, `Agent.create(walletClient)` generates a random key (the wallet
+//    signs nothing). Persist the returned `privateKey` — it cannot be recreated.
 const agent = Agent.createFromPrivateKey(process.env.AGENT_PK as `0x${string}`);
 
 // 3. Exchange.
