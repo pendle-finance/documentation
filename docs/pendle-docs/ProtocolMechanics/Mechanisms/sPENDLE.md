@@ -9,12 +9,16 @@ sPENDLE held in a user’s wallet is eligible for:
 - Voting power within the Pendle ecosystem
 - Pro-rata share of reward distributions if they meet the active participation criteria
 
-sPENDLE can be unstaked for PENDLE 1:1 after a 14-day withdrawal period, or immediately for a 5% fee.
+sPENDLE can be unstaked for PENDLE 1:1 after a 14-day cooldown, or immediately for a 5% fee. After the cooldown, the PENDLE must be claimed from the Pendle dApp.
 
 ## Active Participation & Eligibility
 sPENDLE holders must be active to receive rewards during a given epoch.
 
 sPENDLE holders are only considered inactive if they fail to vote during a period when a Pendle Protocol Proposal (PPP) is available. During a period without a PPP, all sPENDLE is considered active and eligible for rewards. sPENDLE deployed to eligible DeFi integrations are also considered active at all times.
+
+:::info
+No PPP is available yet, so all sPENDLE is currently considered active and eligible for rewards. No action is needed until a PPP is available.
+:::
 
 ## sPENDLE Yields
 80% of Pendle V2 fees from **Yield** and **Swap Fees** are allocated to PENDLE token buybacks. Up to 100% of repurchased PENDLE will be distributed to active sPENDLE holders in the form of sPENDLE. Airdrops that Pendle Protocol receives as a result of fees from points-bearing assets will be distributed in kind (i.e. not used for buyback).

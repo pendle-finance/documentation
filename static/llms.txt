@@ -22,6 +22,7 @@
 - [Minting](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/YieldTokenization/Minting): How PT and YT are minted from SY
 - [AMM](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/LiquidityEngines/AMM): Pendle's custom AMM for yield trading
 - [Fees](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/Fees): Protocol fee structure
+- [sPENDLE](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/sPENDLE): Staking, rewards, PPP voting, and unstaking (14-day cooldown, then claim)
 - [Dynamic Incentives](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/DynamicIncentives): Dynamic Incentive Controller — TVL-driven YT/PT reward curves for protocol-funded market campaigns
 - [Discrete Yield](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/DiscreteYield): Markets whose underlying pays yield in scheduled lump sums — time-weighted accrual, payout-block cap, and undistributed yield
 
