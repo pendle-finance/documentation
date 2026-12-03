@@ -4,7 +4,7 @@ hide_table_of_contents: true
 
 # Buyer Rewards
 
-A **Buyer Reward** campaign pays an extra APR to the people who **buy** PT, or YT, on one Pendle market. A partner funds it with one **reward token**. The campaign pays a fixed APR on the value bought, up to a **weekly cap**. Buyers fill the cap in the order they bought, so the earliest buyers are paid first. Rewards accrue every hour and are paid through Pendle's standard Merkle distribution.
+A **Buyer Reward** campaign pays an extra APR to the people who **buy** PT, or YT, on one Pendle market. A partner funds it with one **reward token**. The campaign pays a fixed reward APR on the notional of the units bought, up to a **weekly cap**. Buyers fill the cap in the order they bought, so the earliest buyers are paid first. Rewards accrue every hour and are paid through Pendle's standard Merkle distribution.
 
 One campaign covers one side: PT or YT. A market can run one PT campaign and one YT campaign at the same time.
 
@@ -19,15 +19,15 @@ Only units that a wallet **bought** earn. Units that a wallet minted, or receive
 | Mint PT + YT, then sell the PT | No, minted YT never earns |
 | Mint PT + YT and keep both | No |
 | Receive PT or YT by a plain transfer from another wallet | No |
-| Supply bought PT as collateral to an approved money market (Morpho, Aave, an ERC-4626 vault) or a Pendle loop | Yes, for the owner of the position |
-| Add PT to liquidity (LP) | No, PT inside LP does not earn |
+| Supply bought PT as collateral to an approved money market (Morpho, Aave, an ERC-4626 vault) or a [PT Looping](../../AppGuide/PTLooping) position | Yes, for the owner of the position |
+| Provide liquidity with PT | No, PT inside LP does not earn |
 | Hold from an address that cannot claim from the Merkle distributor | No, its place goes to the next buyer |
 
 Units bought **before** the campaign starts also earn. The queue starts at the market's launch, so an early buyer holds an early place.
 
 ## The Weekly Cap
 
-The campaign has a fixed **weekly budget** `W`, paid in the reward token, and a fixed **reward APR** `a`. Together they set the **base cap**: the largest value of buys the budget can pay at that APR for one week.
+The campaign has a fixed **weekly budget** `W`, paid in the reward token, and a fixed **reward APR** `a`. Together they set the **base cap**: the largest notional value of buys the budget can pay at that APR for one week.
 
 ```Math
 Δt          = 7 / 365                                     (one week, in years)
@@ -44,15 +44,15 @@ The campaign creator can set `C₀` instead of `W`. Then `W = C₀ × a × Δt /
 
 ## The Queue
 
-Each buy makes a **lot**: the units bought, stamped with the block and the transaction that bought them. Every hour, the campaign fills the cap with the live lots, oldest first. A lot that fits under the cap is **in cap** and earns. The rest of the lots **wait** in the queue and earn nothing for that hour.
+Each buy makes a **lot**: the units bought, stamped with the block and the transaction that bought them. Every hour, the campaign fills the cap with the live lots, oldest first. The units that fit under the cap are **in cap** and earn. The rest of the units **wait** in the queue and earn nothing for that hour. One lot can have units in cap and units that wait.
 
 ![The buyer queue](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_queue.svg "Lots fill the weekly cap oldest first")
 
-The figure shows week 1 of the worked example below. Carol bought last, so her lots are the ones that wait.
+The figure shows week 1 of the worked example below. Carol bought last, so part of her lot waits.
 
 - **A new buy queues at the back.** It earns only when the units in front of it fit under the cap.
-- **A sell takes the oldest lots first.** A partial sell costs the place you held longest. The lots behind it move up.
-- **Units that leave the queue lose their place.** PT that goes into LP leaves the queue. When the LP exits back to PT, that PT queues again at the back.
+- **A sell takes the oldest lots first.** A partial sell costs the wallet the place it held longest. The lots behind it move up.
+- **Units that leave the queue lose their place.** PT that goes into LP leaves the queue. When a wallet removes liquidity and receives PT, that PT queues again at the back.
 - **The queue moves every hour.** When a buyer in front sells, the next lots move into the cap in the same hour.
 
 ## The Reward Rate
@@ -97,7 +97,7 @@ A campaign that lasts one week has no later week to spread the pot over. Its uns
 ## Campaign Weeks and Funding
 
 - **Weeks.** Weeks run from Thursday 00:00 UTC to the next Thursday 00:00 UTC. The first week opens at the campaign start, and the last week closes at the campaign end. A partial week has the full weekly budget, but it pays for fewer hours.
-- **Deposit.** The partner deposits the full budget: `W` × the number of weeks.
+- **Deposit.** The partner deposits `W` × the number of weeks.
 - **Start of accrual.** Accrual starts at the campaign start, or at the first full hour after the deposit is complete, whichever is later. A week that passes before the deposit is complete keeps its budget in the pot.
 - **Leftover.** The leftover is the deposit minus what the campaign paid. The partner can withdraw it after every week is final and paid.
 
@@ -107,14 +107,14 @@ A campaign that lasts one week has no later week to spread the pot over. Its uns
 2. A week becomes **final** when every hour of it is filled.
 3. Each final week goes into Pendle's standard Merkle distribution, and buyers claim it like any other Pendle reward.
 
-Rewards go to the **economic owner** of the units. PT supplied as collateral to an approved money market or a Pendle loop still earns for the wallet that owns the position.
+Rewards go to the **economic owner** of the units. PT supplied as collateral to an approved money market or a PT Looping position still earns for the wallet that owns the position.
 
 ## How Rewards Appear in the App
 
-- **PT campaign.** The app shows the reward APR as an extra APY beside the PT fixed APY.
-- **YT campaign.** The app shows the reward APR as an extra APY beside the YT long yield APY. The market's underlying APY chart for YT includes it.
+- **PT campaign.** The app shows the reward APR as an extra APY beside the PT Fixed APY.
+- **YT campaign.** The app shows the reward APR as an extra APY beside the YT Long Yield APY. The market's Underlying APY chart for YT includes it.
 
-The app shows the full reward APR. A buy earns it only for the hours its lots are in cap.
+The app shows the full reward APR. A buy earns it only for the hours its units are in cap.
 
 ## Rules at Creation
 
@@ -122,8 +122,8 @@ The app shows the full reward APR. A buy earns it only for the hours its lots ar
 - The reward APR is more than 0% and at most 100%.
 - The cap ceiling, if set, is at least 1.
 - The campaign pays exactly one reward token.
-- A market runs at most one Buyer Reward per side at a time. A campaign can start at the moment the previous one ends.
-- A market with a live [Dynamic Incentive](./DynamicIncentives) campaign cannot run a Buyer Reward.
+- A market runs at most one Buyer Reward campaign per side at a time. A campaign can start at the moment the previous one ends.
+- A market with a [Dynamic Incentive](./DynamicIncentives) campaign cannot get a new Buyer Reward campaign until that campaign ends. A draft or a paused campaign also blocks it.
 
 ## Worked Example
 
@@ -138,7 +138,7 @@ The app shows the full reward APR. A buy earns it only for the hours its lots ar
 - Alice earns `2,000,000 × 10% × 7/365 = 3,835.6 USDC`.
 - The week spends 3,835.6 of its 10,000 USDC. The pot becomes `10,000 − 3,835.6 = 6,164.4 USDC`.
 
-**Week 1 (3 weeks left, pot 6,164.4).** Bob buys 3M PT, and then Carol buys 3M PT. The pot raises the cap:
+**Week 1 (3 weeks left, pot 6,164.4).** At the start of the week, Bob buys 3M PT, and then Carol buys 3M PT. The pot raises the cap:
 
 - `cap₁ = 5,214,286 + 6,164.4 / ( 10% × 3 × 7/365 ) = $6,285,714`.
 - The queue holds 8M PT. Alice (2M) and Bob (3M) are in front, so both are fully in cap.
@@ -159,7 +159,7 @@ The campaign pays `3,835.6 + 3 × 12,054.8 = 40,000 USDC`: the **full deposit**,
 | **Reward token** | The token the partner deposits and the buyers receive. |
 | **Reward APR (`a`)** | The APR on the notional of in-cap units. |
 | **Weekly budget (`W`)** | What one week can spend, in the reward token. |
-| **Base cap (`C₀`)** | The USD value of buys that `W` pays at APR `a` for one week. |
+| **Base cap (`C₀`)** | The USD notional value of buys that `W` pays at APR `a` for one week. |
 | **Cap ceiling (`m`)** | The cap never passes `m × C₀`. Default 3. |
 | **Pot** | The unspent budget of past weeks, spread over the weeks left. |
 | **Start / end** | On the hour. The end is at or before maturity. |

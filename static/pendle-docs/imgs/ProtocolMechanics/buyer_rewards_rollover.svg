@@ -7,14 +7,15 @@
   </defs>
   <rect x="0" y="0" width="720" height="405" fill="#090d18"/>
   <rect x="0" y="0" width="720" height="405" fill="url(#glow)"/>
-  <text x="360" y="56" text-anchor="middle" font-size="24" fill="#f8f8f8">Unspent Budget Raises the Cap of Later Weeks</text>
-  <rect x="258" y="82" width="12" height="12" rx="2" fill="#1be3c2"/>
-  <text x="276" y="92" fill="#c9d1e0">PT in cap</text>
-  <rect x="364" y="82" width="12" height="12" rx="2" fill="#45547f"/>
-  <text x="382" y="92" fill="#c9d1e0">PT that waits</text>
-  <g transform="translate(0,60)">
-    <line x1="60" y1="50" x2="690" y2="50" stroke="#1c2232"/>
-    <line x1="60" y1="150" x2="690" y2="150" stroke="#1c2232"/>
+  <text x="360" y="46" text-anchor="middle" font-size="24" fill="#f8f8f8">Unspent Budget Raises the Cap of Later Weeks</text>
+  <rect x="258" y="70" width="12" height="12" fill="#1be3c2"/>
+  <text x="276" y="80" fill="#c9d1e0">PT in cap</text>
+  <rect x="364" y="70" width="12" height="12" fill="#45547f"/>
+  <text x="382" y="80" fill="#c9d1e0">PT that waits</text>
+  <g transform="translate(0,50)">
+    <text x="20" y="30" fill="#9aa3b5">PT (1 PT = $1)</text>
+    <line x1="60" y1="50" x2="690" y2="50" stroke="#2b3243"/>
+    <line x1="60" y1="150" x2="690" y2="150" stroke="#2b3243"/>
     <line x1="60" y1="250" x2="690" y2="250" stroke="#3a4256" stroke-width="1.5"/>
     <text x="52" y="254" text-anchor="end" fill="#9aa3b5">0</text>
     <text x="52" y="154" text-anchor="end" fill="#9aa3b5">4M</text>
@@ -27,24 +28,27 @@
     <rect x="565" y="75" width="100" height="175" fill="#45547f"/>
     <rect x="565" y="92.9" width="100" height="157.1" fill="#1be3c2"/>
     <line x1="60" y1="119.6" x2="690" y2="119.6" stroke="#9aa3b5" stroke-dasharray="4 4"/>
+    <line x1="255" y1="119.6" x2="355" y2="119.6" stroke="#090d18" stroke-dasharray="4 4" stroke-dashoffset="3"/>
+    <line x1="410" y1="119.6" x2="510" y2="119.6" stroke="#090d18" stroke-dasharray="4 4" stroke-dashoffset="6"/>
+    <line x1="565" y1="119.6" x2="665" y2="119.6" stroke="#090d18" stroke-dasharray="4 4" stroke-dashoffset="1"/>
     <line x1="92" y1="119.6" x2="208" y2="119.6" stroke="#f8f8f8" stroke-width="2.5"/>
     <line x1="247" y1="92.9" x2="363" y2="92.9" stroke="#f8f8f8" stroke-width="2.5"/>
     <line x1="402" y1="92.9" x2="518" y2="92.9" stroke="#f8f8f8" stroke-width="2.5"/>
     <line x1="557" y1="92.9" x2="673" y2="92.9" stroke="#f8f8f8" stroke-width="2.5"/>
     <text x="150" y="112" text-anchor="middle" font-weight="600" fill="#f8f8f8">base cap C₀ $5.21M</text>
-    <text x="305" y="86" text-anchor="middle" font-weight="600" fill="#f8f8f8">cap $6.29M</text>
+    <text x="305" y="85" text-anchor="middle" font-weight="600" fill="#f8f8f8">cap $6.29M</text>
     <text x="150" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 0</text>
     <text x="305" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 1</text>
     <text x="460" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 2</text>
     <text x="615" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 3</text>
-    <text x="150" y="287" text-anchor="middle" fill="#9aa3b5">pot 0</text>
-    <text x="305" y="287" text-anchor="middle" fill="#9aa3b5">pot 6,164</text>
-    <text x="460" y="287" text-anchor="middle" fill="#9aa3b5">pot 4,110</text>
-    <text x="615" y="287" text-anchor="middle" fill="#9aa3b5">pot 2,055</text>
-    <text x="150" y="304" text-anchor="middle" fill="#1be3c2">spends 3,836</text>
-    <text x="305" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055</text>
-    <text x="460" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055</text>
-    <text x="615" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055</text>
+    <text x="150" y="287" text-anchor="middle" fill="#9aa3b5">pot 0 USDC</text>
+    <text x="305" y="287" text-anchor="middle" fill="#9aa3b5">pot 6,164 USDC</text>
+    <text x="460" y="287" text-anchor="middle" fill="#9aa3b5">pot 4,110 USDC</text>
+    <text x="615" y="287" text-anchor="middle" fill="#9aa3b5">pot 2,055 USDC</text>
+    <text x="150" y="304" text-anchor="middle" fill="#1be3c2">spends 3,836 USDC</text>
+    <text x="305" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055 USDC</text>
+    <text x="460" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055 USDC</text>
+    <text x="615" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055 USDC</text>
   </g>
   <g transform="translate(664,359) scale(0.75)">
     <circle cx="23.04" cy="25.19" r="12.91" fill="#ffffff" fill-opacity="0.5"/>

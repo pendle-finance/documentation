@@ -7,22 +7,22 @@
   </defs>
   <rect x="0" y="0" width="720" height="405" fill="#090d18"/>
   <rect x="0" y="0" width="720" height="405" fill="url(#glow)"/>
-  <text x="360" y="56" text-anchor="middle" font-size="24" fill="#f8f8f8">Week 1 Queue: Lots Fill the Cap Oldest First</text>
-  <g transform="translate(0,75)">
+  <text x="360" y="46" text-anchor="middle" font-size="24" fill="#f8f8f8">Week 1 Queue: Lots Fill the Cap Oldest First</text>
+  <g transform="translate(0,20)">
     <text x="40" y="80" fill="#9aa3b5">oldest buy</text>
     <text x="680" y="80" text-anchor="end" fill="#9aa3b5">newest buy</text>
-    <rect x="40" y="92" width="502.9" height="72" fill="#1be3c2"/>
-    <rect x="542.9" y="92" width="137.1" height="72" fill="#45547f"/>
-    <line x1="200" y1="92" x2="200" y2="164" stroke="#090d18" stroke-width="2"/>
-    <line x1="440" y1="92" x2="440" y2="164" stroke="#090d18" stroke-width="2"/>
-    <text x="120" y="133" text-anchor="middle" font-weight="600" fill="#090d18">Alice 2M</text>
-    <text x="320" y="133" text-anchor="middle" font-weight="600" fill="#090d18">Bob 3M</text>
-    <text x="491" y="133" text-anchor="middle" font-weight="600" fill="#090d18">Carol 1.29M</text>
-    <text x="611" y="133" text-anchor="middle" font-weight="600" fill="#f8f8f8">Carol 1.71M</text>
-    <line x1="542.9" y1="74" x2="542.9" y2="182" stroke="#f8f8f8" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <text x="542.9" y="200" text-anchor="middle" font-weight="600" fill="#f8f8f8">week cap $6.29M</text>
-    <text x="291" y="232" text-anchor="middle" fill="#1be3c2">in cap: earns 10% APR this hour</text>
-    <text x="611" y="232" text-anchor="middle" fill="#9aa3b5">waits: earns nothing</text>
+    <rect x="40" y="92" width="502.9" height="140" fill="#1be3c2"/>
+    <rect x="542.9" y="92" width="137.1" height="140" fill="#45547f"/>
+    <line x1="200" y1="92" x2="200" y2="232" stroke="#090d18" stroke-width="2"/>
+    <line x1="440" y1="92" x2="440" y2="232" stroke="#090d18" stroke-width="2"/>
+    <text x="120" y="167" text-anchor="middle" font-weight="600" fill="#090d18">Alice 2M</text>
+    <text x="320" y="167" text-anchor="middle" font-weight="600" fill="#090d18">Bob 3M</text>
+    <text x="491" y="167" text-anchor="middle" font-weight="600" fill="#090d18">Carol 1.29M</text>
+    <text x="611" y="167" text-anchor="middle" font-weight="600" fill="#f8f8f8">Carol 1.71M</text>
+    <line x1="542.9" y1="74" x2="542.9" y2="250" stroke="#f8f8f8" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="542.9" y="268" text-anchor="middle" font-weight="600" fill="#f8f8f8">week cap $6.29M</text>
+    <text x="291" y="300" text-anchor="middle" fill="#1be3c2">in cap: earns 10% APR this hour</text>
+    <text x="611" y="300" text-anchor="middle" fill="#9aa3b5">waits: earns nothing</text>
   </g>
   <g transform="translate(664,359) scale(0.75)">
     <circle cx="23.04" cy="25.19" r="12.91" fill="#ffffff" fill-opacity="0.5"/>
