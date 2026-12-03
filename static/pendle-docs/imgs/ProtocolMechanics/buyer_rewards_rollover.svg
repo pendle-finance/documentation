@@ -1,40 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-label="The example's four weeks. Week 0 spends 3,836 of 10,000 USDC. The unspent 6,164 USDC goes into the pot and raises the cap of weeks 1 to 3 from 5.21M to 6.29M." font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">
-  <rect x="0" y="0" width="720" height="336" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-size="17" font-weight="600" style="fill:#0f172a">Rollover: week 0's unspent budget raises the cap of weeks 1 to 3</text>
-  <g transform="translate(0,16)">
-  <line x1="60" y1="250" x2="690" y2="250" style="stroke:#94a3b8;stroke-width:1.5"/>
-  <text x="52" y="254" text-anchor="end" style="fill:#475569">0</text>
-  <text x="52" y="154" text-anchor="end" style="fill:#475569">4M</text>
-  <text x="52" y="54" text-anchor="end" style="fill:#475569">8M</text>
-  <line x1="60" y1="119.6" x2="690" y2="119.6" style="stroke:#94a3b8;stroke-dasharray:3 4"/>
-  <text x="150" y="112" text-anchor="middle" font-weight="600" style="fill:#0f172a">base cap C₀ $5.21M</text>
-  <rect x="100" y="200" width="100" height="50" style="fill:#2563eb"/>
-  <line x1="92" y1="119.6" x2="208" y2="119.6" style="stroke:#0f172a;stroke-width:2.5"/>
-  <rect x="255" y="50" width="100" height="200" style="fill:#cbd5e1"/>
-  <rect x="255" y="92.9" width="100" height="157.1" style="fill:#2563eb"/>
-  <line x1="247" y1="92.9" x2="363" y2="92.9" style="stroke:#0f172a;stroke-width:2.5"/>
-  <rect x="410" y="75" width="100" height="175" style="fill:#cbd5e1"/>
-  <rect x="410" y="92.9" width="100" height="157.1" style="fill:#2563eb"/>
-  <line x1="402" y1="92.9" x2="518" y2="92.9" style="stroke:#0f172a;stroke-width:2.5"/>
-  <rect x="565" y="75" width="100" height="175" style="fill:#cbd5e1"/>
-  <rect x="565" y="92.9" width="100" height="157.1" style="fill:#2563eb"/>
-  <line x1="557" y1="92.9" x2="673" y2="92.9" style="stroke:#0f172a;stroke-width:2.5"/>
-  <text x="305" y="86" text-anchor="middle" font-weight="600" style="fill:#0f172a">cap $6.29M</text>
-  <text x="150" y="268" text-anchor="middle" font-weight="600" style="fill:#0f172a">Week 0</text>
-  <text x="305" y="268" text-anchor="middle" font-weight="600" style="fill:#0f172a">Week 1</text>
-  <text x="460" y="268" text-anchor="middle" font-weight="600" style="fill:#0f172a">Week 2</text>
-  <text x="615" y="268" text-anchor="middle" font-weight="600" style="fill:#0f172a">Week 3</text>
-  <text x="150" y="284" text-anchor="middle" style="fill:#475569">pot 0</text>
-  <text x="305" y="284" text-anchor="middle" style="fill:#475569">pot 6,164</text>
-  <text x="460" y="284" text-anchor="middle" style="fill:#475569">pot 4,110</text>
-  <text x="615" y="284" text-anchor="middle" style="fill:#475569">pot 2,055</text>
-  <text x="150" y="300" text-anchor="middle" style="fill:#1d4ed8">spends 3,836</text>
-  <text x="305" y="300" text-anchor="middle" style="fill:#1d4ed8">spends 12,055</text>
-  <text x="460" y="300" text-anchor="middle" style="fill:#1d4ed8">spends 12,055</text>
-  <text x="615" y="300" text-anchor="middle" style="fill:#1d4ed8">spends 12,055</text>
-  <rect x="420" y="40" width="12" height="12" style="fill:#2563eb"/>
-  <text x="438" y="50" style="fill:#0f172a">PT in cap</text>
-  <rect x="520" y="40" width="12" height="12" style="fill:#cbd5e1"/>
-  <text x="538" y="50" style="fill:#0f172a">PT that waits</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="The example's four weeks. Week 0 spends 3,836 of 10,000 USDC. The unspent 6,164 USDC goes into the pot and raises the cap of weeks 1 to 3 from 5.21M to 6.29M." font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <radialGradient id="glow" cx="100%" cy="100%" r="80%">
+      <stop offset="0" stop-color="#1a2244"/>
+      <stop offset="1" stop-color="#090d18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="720" height="360" rx="12" fill="#090d18"/>
+  <rect x="0" y="0" width="720" height="360" rx="12" fill="url(#glow)"/>
+  <text x="360" y="42" text-anchor="middle" font-size="22" fill="#f8f8f8">Unspent Budget Raises the Cap of Later Weeks</text>
+  <rect x="258" y="62" width="12" height="12" rx="2" fill="#1be3c2"/>
+  <text x="276" y="72" fill="#c9d1e0">PT in cap</text>
+  <rect x="364" y="62" width="12" height="12" rx="2" fill="#45547f"/>
+  <text x="382" y="72" fill="#c9d1e0">PT that waits</text>
+  <g transform="translate(0,40)">
+    <line x1="60" y1="50" x2="690" y2="50" stroke="#1c2232"/>
+    <line x1="60" y1="150" x2="690" y2="150" stroke="#1c2232"/>
+    <line x1="60" y1="250" x2="690" y2="250" stroke="#3a4256" stroke-width="1.5"/>
+    <text x="52" y="254" text-anchor="end" fill="#9aa3b5">0</text>
+    <text x="52" y="154" text-anchor="end" fill="#9aa3b5">4M</text>
+    <text x="52" y="54" text-anchor="end" fill="#9aa3b5">8M</text>
+    <rect x="100" y="200" width="100" height="50" fill="#1be3c2"/>
+    <rect x="255" y="50" width="100" height="200" fill="#45547f"/>
+    <rect x="255" y="92.9" width="100" height="157.1" fill="#1be3c2"/>
+    <rect x="410" y="75" width="100" height="175" fill="#45547f"/>
+    <rect x="410" y="92.9" width="100" height="157.1" fill="#1be3c2"/>
+    <rect x="565" y="75" width="100" height="175" fill="#45547f"/>
+    <rect x="565" y="92.9" width="100" height="157.1" fill="#1be3c2"/>
+    <line x1="60" y1="119.6" x2="690" y2="119.6" stroke="#9aa3b5" stroke-dasharray="4 4"/>
+    <line x1="92" y1="119.6" x2="208" y2="119.6" stroke="#f8f8f8" stroke-width="2.5"/>
+    <line x1="247" y1="92.9" x2="363" y2="92.9" stroke="#f8f8f8" stroke-width="2.5"/>
+    <line x1="402" y1="92.9" x2="518" y2="92.9" stroke="#f8f8f8" stroke-width="2.5"/>
+    <line x1="557" y1="92.9" x2="673" y2="92.9" stroke="#f8f8f8" stroke-width="2.5"/>
+    <text x="150" y="112" text-anchor="middle" font-weight="600" fill="#f8f8f8">base cap C₀ $5.21M</text>
+    <text x="305" y="86" text-anchor="middle" font-weight="600" fill="#f8f8f8">cap $6.29M</text>
+    <text x="150" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 0</text>
+    <text x="305" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 1</text>
+    <text x="460" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 2</text>
+    <text x="615" y="270" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 3</text>
+    <text x="150" y="287" text-anchor="middle" fill="#9aa3b5">pot 0</text>
+    <text x="305" y="287" text-anchor="middle" fill="#9aa3b5">pot 6,164</text>
+    <text x="460" y="287" text-anchor="middle" fill="#9aa3b5">pot 4,110</text>
+    <text x="615" y="287" text-anchor="middle" fill="#9aa3b5">pot 2,055</text>
+    <text x="150" y="304" text-anchor="middle" fill="#1be3c2">spends 3,836</text>
+    <text x="305" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055</text>
+    <text x="460" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055</text>
+    <text x="615" y="304" text-anchor="middle" fill="#1be3c2">spends 12,055</text>
   </g>
 </svg>

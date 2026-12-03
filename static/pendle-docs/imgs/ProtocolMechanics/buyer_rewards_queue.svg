@@ -1,22 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="Week 1 of the example: 8M PT in the queue against a 6.29M cap. Alice and Bob are fully in cap, Carol has 1.29M in cap and 1.71M waiting." font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">
-  <rect x="0" y="0" width="720" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="360" y="34" text-anchor="middle" font-size="17" font-weight="600" style="fill:#0f172a">Week 1 queue: lots fill the cap oldest first</text>
-  <g transform="translate(0,10)">
-  <text x="40" y="62" style="fill:#475569">oldest buy</text>
-  <text x="680" y="62" text-anchor="end" style="fill:#475569">newest buy</text>
-  <rect x="40" y="74" width="160" height="56" style="fill:#2563eb"/>
-  <rect x="200" y="74" width="240" height="56" style="fill:#2563eb;opacity:.8"/>
-  <rect x="440" y="74" width="102.9" height="56" style="fill:#2563eb;opacity:.62"/>
-  <rect x="542.9" y="74" width="137.1" height="56" style="fill:#cbd5e1"/>
-  <line x1="200" y1="74" x2="200" y2="130" style="stroke:#f8fafc;stroke-width:2"/>
-  <line x1="440" y1="74" x2="440" y2="130" style="stroke:#f8fafc;stroke-width:2"/>
-  <text x="120" y="107" text-anchor="middle" font-weight="600" fill="#ffffff">Alice 2M</text>
-  <text x="320" y="107" text-anchor="middle" font-weight="600" fill="#ffffff">Bob 3M</text>
-  <text x="491" y="107" text-anchor="middle" font-weight="600" fill="#ffffff">Carol 1.29M</text>
-  <text x="611" y="107" text-anchor="middle" font-weight="600" style="fill:#0f172a">Carol 1.71M</text>
-  <line x1="542.9" y1="56" x2="542.9" y2="150" style="stroke:#0f172a;stroke-width:2;stroke-dasharray:5 4"/>
-  <text x="542.9" y="166" text-anchor="middle" font-weight="600" style="fill:#0f172a">week cap $6.29M</text>
-  <text x="291" y="190" text-anchor="middle" style="fill:#1d4ed8">in cap: earns 10% APR this hour</text>
-  <text x="611" y="190" text-anchor="middle" style="fill:#475569">waits: earns nothing</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img" aria-label="Week 1 of the example: 8M PT in the queue against a 6.29M cap. Alice and Bob are fully in cap, Carol has 1.29M in cap and 1.71M waiting." font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <radialGradient id="glow" cx="100%" cy="100%" r="80%">
+      <stop offset="0" stop-color="#1a2244"/>
+      <stop offset="1" stop-color="#090d18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="720" height="240" rx="12" fill="#090d18"/>
+  <rect x="0" y="0" width="720" height="240" rx="12" fill="url(#glow)"/>
+  <text x="360" y="42" text-anchor="middle" font-size="22" fill="#f8f8f8">Week 1 Queue: Lots Fill the Cap Oldest First</text>
+  <text x="40" y="80" fill="#9aa3b5">oldest buy</text>
+  <text x="680" y="80" text-anchor="end" fill="#9aa3b5">newest buy</text>
+  <rect x="40" y="92" width="502.9" height="56" fill="#1be3c2"/>
+  <rect x="542.9" y="92" width="137.1" height="56" fill="#45547f"/>
+  <line x1="200" y1="92" x2="200" y2="148" stroke="#090d18" stroke-width="2"/>
+  <line x1="440" y1="92" x2="440" y2="148" stroke="#090d18" stroke-width="2"/>
+  <text x="120" y="125" text-anchor="middle" font-weight="600" fill="#090d18">Alice 2M</text>
+  <text x="320" y="125" text-anchor="middle" font-weight="600" fill="#090d18">Bob 3M</text>
+  <text x="491" y="125" text-anchor="middle" font-weight="600" fill="#090d18">Carol 1.29M</text>
+  <text x="611" y="125" text-anchor="middle" font-weight="600" fill="#f8f8f8">Carol 1.71M</text>
+  <line x1="542.9" y1="74" x2="542.9" y2="166" stroke="#f8f8f8" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="542.9" y="184" text-anchor="middle" font-weight="600" fill="#f8f8f8">week cap $6.29M</text>
+  <text x="291" y="214" text-anchor="middle" fill="#1be3c2">in cap: earns 10% APR this hour</text>
+  <text x="611" y="214" text-anchor="middle" fill="#9aa3b5">waits: earns nothing</text>
 </svg>
