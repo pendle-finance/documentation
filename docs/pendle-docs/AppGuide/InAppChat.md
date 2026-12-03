@@ -25,14 +25,7 @@ You do not need to connect a wallet. However, if you do not connect a wallet, yo
 
 ## Priority Chat
 
-Users who hold $1M or more on Pendle unlock [Priority](https://app.pendle.finance/priority). Priority users get a **Pendle Team** tab in the chat, for direct chat with the Priority desk.
-
-Priority also includes:
-- A weekly report in the Priority hub
-- Personal insights on what you hold
-- A named Pendle contact
-
-Check your progress on the [Priority page](https://app.pendle.finance/priority).
+[Pendle Priority](./Priority.md) users get a **Pendle Team** tab in the chat. Messages in this tab go straight to the Priority desk.
 
 ## Stay safe
 

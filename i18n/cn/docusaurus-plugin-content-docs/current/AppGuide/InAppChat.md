@@ -25,16 +25,9 @@ hide_table_of_contents: true
 
 您无需连接钱包。但如果未连接钱包，您的工单只会保存在当前浏览器中。连接钱包后，即可在所有设备上查看您的工单。
 
-## 优先聊天
+## 优先聊天 {#priority-chat}
 
-在 Pendle 上持有 100 万美元或以上的用户可解锁 [Priority](https://app.pendle.finance/priority)。Priority 用户的聊天窗口中会出现「**Pendle 团队**」("Pendle Team") 标签页，可直接与 Priority 服务台沟通。
-
-Priority 还包括：
-- Priority 中心内的每周报告
-- 针对您持仓的个性化洞察
-- 专属 Pendle 联系人
-
-在 [Priority 页面](https://app.pendle.finance/priority)查看您的进度。
+[Pendle Priority](./Priority.md) 用户的聊天窗口中会出现「**Pendle 团队**」("Pendle Team") 标签页。该标签页中的消息会直接发送至 Priority 服务台。
 
 ## 安全须知
 
