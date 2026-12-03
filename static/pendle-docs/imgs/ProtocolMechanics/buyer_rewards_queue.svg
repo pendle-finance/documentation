@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" role="img" aria-label="Week 1 of the example: 8M PT in the queue against a 6.29M cap. Alice and Bob are fully in cap, Carol has 1.29M in cap and 1.71M waiting." font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">
-  <rect x="0" y="0" width="720" height="210" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="40" y="30" font-size="13" font-weight="600" style="fill:#0f172a">Week 1 queue: lots fill the cap oldest first</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="Week 1 of the example: 8M PT in the queue against a 6.29M cap. Alice and Bob are fully in cap, Carol has 1.29M in cap and 1.71M waiting." font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="12">
+  <rect x="0" y="0" width="720" height="220" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="360" y="34" text-anchor="middle" font-size="17" font-weight="600" style="fill:#0f172a">Week 1 queue: lots fill the cap oldest first</text>
+  <g transform="translate(0,10)">
   <text x="40" y="62" style="fill:#475569">oldest buy</text>
   <text x="680" y="62" text-anchor="end" style="fill:#475569">newest buy</text>
   <rect x="40" y="74" width="160" height="56" style="fill:#2563eb"/>
@@ -17,4 +18,5 @@
   <text x="542.9" y="166" text-anchor="middle" font-weight="600" style="fill:#0f172a">week cap $6.29M</text>
   <text x="291" y="190" text-anchor="middle" style="fill:#1d4ed8">in cap: earns 10% APR this hour</text>
   <text x="611" y="190" text-anchor="middle" style="fill:#475569">waits: earns nothing</text>
+  </g>
 </svg>
