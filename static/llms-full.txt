@@ -889,7 +889,7 @@ Each buy makes a **lot**: the units bought, stamped with the block and the trans
 
 ![The buyer queue](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_queue.svg "Lots fill the weekly cap oldest first")
 
-*Week 1 of the worked example below. Carol bought last, so her lots are the ones that wait.*
+The figure shows week 1 of the worked example below. Carol bought last, so her lots are the ones that wait.
 
 - **A new buy queues at the back.** It earns only when the units in front of it fit under the cap.
 - **A sell takes the oldest lots first.** A partial sell costs the place you held longest. The lots behind it move up.
@@ -929,7 +929,7 @@ capₖ (USD)  = min( C₀ + potₖ × P_reward / ( a × Lₖ × Δt ) ,  m × C�
 
 ![Rollover raises the cap](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_rollover.svg "Unspent budget raises the cap of later weeks")
 
-*The worked example below. Each later week spends the weekly budget plus its share of the pot, so the campaign spends the full deposit.*
+The figure shows the worked example below. Each later week spends the weekly budget plus its share of the pot, so the campaign spends the full deposit.
 
 The cap does not fall below `C₀` in reward-token terms. In USD, the cap follows the reward token price, because each week pins a new price.
 
