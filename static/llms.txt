@@ -23,7 +23,7 @@
 - [AMM](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/LiquidityEngines/AMM): Pendle's custom AMM for yield trading
 - [Fees](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/Fees): Protocol fee structure
 - [Dynamic Incentives](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/DynamicIncentives): Dynamic Incentive Controller — TVL-driven YT/PT reward curves for protocol-funded market campaigns
-- [Buyer Rewards](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/BuyerRewards): Partner-funded extra APR for PT or YT buyers, up to a weekly cap, filled in buy order
+- [Buyer Rewards](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/BuyerRewards): Protocol-funded extra APR for PT or YT buyers, up to a weekly cap, filled in buy order
 - [Discrete Yield](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/DiscreteYield): Markets whose underlying pays yield in scheduled lump sums — time-weighted accrual, payout-block cap, and undistributed yield
 
 ### API Integration (recommended for most users)

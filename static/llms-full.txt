@@ -845,7 +845,7 @@ So the protocol must commit roughly **$431.5k** of the reward token for the full
 
 # Buyer Rewards
 
-A **Buyer Reward** campaign pays an extra APR to the people who **buy** PT, or YT, on one Pendle market. A partner funds it with one **reward token**. The campaign pays a fixed reward APR on the notional of the units bought, up to a **weekly cap**. Buyers fill the cap in the order they bought, so the earliest buyers are paid first. Rewards accrue every hour and are paid through Pendle's standard Merkle distribution.
+A **Buyer Reward** campaign pays an extra APR to the people who **buy** PT, or YT, on one Pendle market. A protocol funds it with one **reward token**. The campaign pays a fixed reward APR on the notional of the units bought, up to a **weekly cap**. Buyers fill the cap in the order they bought, so the earliest buyers are paid first. Rewards accrue every hour and are paid through Pendle's standard Merkle distribution.
 
 One campaign covers one side: PT or YT. A market can run one PT campaign and one YT campaign at the same time.
 
@@ -861,7 +861,7 @@ Only units that a wallet **bought** earn. Units that a wallet minted, or receive
 | Mint PT + YT and keep both | No |
 | Receive PT or YT by a plain transfer from another wallet | No |
 | Supply bought PT as collateral to an approved money market (Morpho, Aave, an ERC-4626 vault) or a [PT Looping](../../AppGuide/PTLooping) position | Yes, for the owner of the position |
-| Provide liquidity with PT | No, PT inside LP does not earn |
+| Provide liquidity with PT | No, PT inside an LP position does not earn |
 | Hold from an address that cannot claim from the Merkle distributor | No, its place goes to the next buyer |
 
 Units bought **before** the campaign starts also earn. The queue starts at the market's launch, so an early buyer holds an early place.
@@ -881,7 +881,7 @@ cap units   = cap (USD) / P_asset
 
 Both prices are pinned at the start of each week. The cap, in units, stays fixed for that week.
 
-The campaign creator can set `C₀` instead of `W`. Then `W = C₀ × a × Δt / P_reward`, at the reward price on that day.
+The protocol can set `C₀` instead of `W`. Then `W = C₀ × a × Δt / P_reward`, at the reward price on that day.
 
 ## The Queue
 
@@ -893,7 +893,7 @@ The figure shows week 1 of the worked example below. Carol bought last, so part 
 
 - **A new buy queues at the back.** It earns only when the units in front of it fit under the cap.
 - **A sell takes the oldest lots first.** A partial sell costs the wallet the place it held longest. The lots behind it move up.
-- **Units that leave the queue lose their place.** PT that goes into LP leaves the queue. When a wallet removes liquidity and receives PT, that PT queues again at the back.
+- **Units that leave the queue lose their place.** PT that goes into an LP position leaves the queue. When a wallet removes liquidity and receives PT, that PT queues again at the back.
 - **The queue moves every hour.** When a buyer in front sells, the next lots move into the cap in the same hour.
 
 ## The Reward Rate
@@ -933,14 +933,14 @@ The figure shows the worked example below. Each later week spends the weekly bud
 
 The cap does not fall below `C₀` in reward-token terms. In USD, the cap follows the reward token price, because each week pins a new price.
 
-A campaign that lasts one week has no later week to spread the pot over. Its unspent budget goes back to the partner as leftover.
+A campaign that lasts one week has no later week to spread the pot over. Its unspent budget goes back to the protocol as leftover.
 
 ## Campaign Weeks and Funding
 
-- **Weeks.** Weeks run from Thursday 00:00 UTC to the next Thursday 00:00 UTC. The first week opens at the campaign start, and the last week closes at the campaign end. A partial week has the full weekly budget, but it pays for fewer hours.
-- **Deposit.** The partner deposits `W` × the number of weeks.
+- **Weeks.** Weeks follow Pendle's epochs, from Thursday 00:00 UTC to the next Thursday 00:00 UTC. The first week opens at the campaign start, and the last week closes at the campaign end. A partial week has the full weekly budget, but it pays for fewer hours.
+- **Deposit.** The protocol deposits `W` × the number of weeks.
 - **Start of accrual.** Accrual starts at the campaign start, or at the first full hour after the deposit is complete, whichever is later. A week that passes before the deposit is complete keeps its budget in the pot.
-- **Leftover.** The leftover is the deposit minus what the campaign paid. The partner can withdraw it after every week is final and paid.
+- **Leftover.** The leftover is the deposit minus what the campaign paid. The protocol can withdraw it after every week is final and paid.
 
 ## How Rewards Are Distributed
 
@@ -964,7 +964,7 @@ The app shows the full reward APR. A buy earns it only for the hours its units a
 - The cap ceiling, if set, is at least 1.
 - The campaign pays exactly one reward token.
 - A market runs at most one Buyer Reward campaign per side at a time. A campaign can start at the moment the previous one ends.
-- A market with a [Dynamic Incentive](./DynamicIncentives) campaign cannot get a new Buyer Reward campaign until that campaign ends. A draft or a paused campaign also blocks it.
+- A market with a [DIC](./DynamicIncentives) campaign cannot get a new Buyer Reward campaign until the DIC campaign ends. A draft or a paused DIC campaign also blocks it.
 
 ## Worked Example
 
@@ -990,14 +990,14 @@ The app shows the full reward APR. A buy earns it only for the hours its units a
 
 **Week 3 (1 week left, pot 2,054.8).** The last week takes the rest of the pot. The cap stays \$6.29M, and the week spends 12,054.8 USDC.
 
-The campaign pays `3,835.6 + 3 × 12,054.8 = 40,000 USDC`: the **full deposit**, with no leftover. If fewer buyers had held PT in week 3, the unspent part would go back to the partner as leftover.
+The campaign pays `3,835.6 + 3 × 12,054.8 = 40,000 USDC`: the **full deposit**, with no leftover. If fewer buyers had held PT in week 3, the unspent part would go back to the protocol as leftover.
 
 ## Parameters at a Glance
 
 | Parameter | Meaning |
 |---|---|
 | **Side** | PT or YT: the units the campaign pays. |
-| **Reward token** | The token the partner deposits and the buyers receive. |
+| **Reward token** | The token the protocol deposits and the buyers receive. |
 | **Reward APR (`a`)** | The APR on the notional of in-cap units. |
 | **Weekly budget (`W`)** | What one week can spend, in the reward token. |
 | **Base cap (`C₀`)** | The USD notional value of buys that `W` pays at APR `a` for one week. |
