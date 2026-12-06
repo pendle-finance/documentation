@@ -853,16 +853,16 @@ One campaign covers one side: PT or YT. A market can run one PT campaign and one
 
 Only units that a wallet **bought** earn. Units that a wallet minted, or received from another wallet, do not earn.
 
-| Action | Earns? |
-|---|---|
-| Buy PT or YT on the market, through the router, or through a limit-order fill | Yes |
-| Mint PT + YT, then sell the YT | Yes, the PT counts as bought |
-| Mint PT + YT, then sell the PT | No, minted YT never earns |
-| Mint PT + YT and keep both | No |
-| Receive PT or YT by a plain transfer from another wallet | No |
-| Supply bought PT as collateral to an approved money market (Morpho, Aave, an ERC-4626 vault) or a [PT Looping](../../AppGuide/PTLooping) position | Yes, for the owner of the position |
-| Provide liquidity with PT | No, PT inside an LP position does not earn |
-| Hold from an address that cannot claim from the Merkle distributor | No, its place goes to the next buyer |
+| Action | Earns? | Note |
+|---|---|---|
+| Buy PT or YT on the market, through the router, or through a limit-order fill | Yes | |
+| Mint PT + YT, then sell the YT | Yes | The PT counts as bought |
+| Supply bought PT as collateral to an approved money market (Morpho, Aave, an ERC-4626 vault) or a [PT Looping](../../AppGuide/PTLooping) position | Yes | Earns for the owner of the position |
+| Mint PT + YT, then sell the PT | No | Minted YT never earns |
+| Mint PT + YT and keep both | No | |
+| Receive PT or YT by a plain transfer from another wallet | No | |
+| Provide liquidity with PT | No | PT inside an LP position does not earn |
+| Hold from an address that cannot claim from the Merkle distributor | No | Its place goes to the next buyer |
 
 Units bought **before** the campaign starts also earn. The queue starts at the market's launch, so an early buyer holds an early place.
 
