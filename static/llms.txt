@@ -141,7 +141,7 @@
 
 ### Machine-Readable Specs
 - [Full Documentation (Markdown)](https://docs.pendle.finance/llms-full.txt): All Pendle V2 + Boros docs concatenated for AI ingestion
-- Boros OpenAPI Spec (JSON): Static copies hosted at `/boros-dev/openapi/open-api.json`, `/boros-dev/openapi/send-txs-bot.json`
+- Boros OpenAPI Spec (JSON): Static copy hosted at `/boros-dev/openapi/open-api.json`
 
 ### FAQ
 - [FAQ](https://docs.pendle.finance/boros-dev/FAQ): Common questions about trading, margins, fees, and troubleshooting

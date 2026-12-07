@@ -15,7 +15,6 @@ For key concepts and terminology, see the [Glossary](./1.%20glossary.mdx).
 | **Open API** | `https://api-boros.pendle.finance/apis/v1/` | Market data, calldata generation, account queries (new redesigned mount). |
 | **Open API (legacy, deprecated)** | `https://api.boros.finance/open-api/v1/` (or `/v2/`) — interactive docs at `https://api.boros.finance/open-api/docs` | Deprecated mount, kept for older clients only. Use the new mount above for everything. |
 | **Send Txs Bot** | `https://api-boros.pendle.finance/apis/v1/send-txs/` | Submitting signed transactions on-chain. |
-| **Send Txs Bot (legacy, deprecated)** | `https://api-boros.pendle.finance/send-txs-bot/v2/` (or `/v1/`, `/v3/`) — interactive docs at `/send-txs-bot/docs` | Deprecated mount, kept for older clients only. Will be shut off. |
 
 :::note
 Use the redesigned Open API at `api-boros.pendle.finance/apis/` — interactive docs: [`api-boros.pendle.finance/apis/docs`](https://api-boros.pendle.finance/apis/docs). The old `api.boros.finance/open-api/` mount (and its `/open-api/docs` page) is **deprecated**: still served for older clients, but no new endpoints are added there.
@@ -37,8 +36,8 @@ Receives signed calldata from agents and broadcasts transactions on-chain. You n
 
 **Interactive docs:** the **Send-Txs** section of [https://api-boros.pendle.finance/apis/docs](https://api-boros.pendle.finance/apis/docs)
 
-:::caution Legacy Send Txs Bot mount deprecated
-`https://api-boros.pendle.finance/send-txs-bot/*` (also on `api.boros.finance`) is **deprecated** and will be shut off. Submit through `https://api-boros.pendle.finance/apis/v1/send-txs/*` instead — see the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
+:::caution Legacy Send Txs Bot mount retired
+`https://api-boros.pendle.finance/send-txs-bot/*` (also on `api.boros.finance`) is **retired**. Submit through `https://api-boros.pendle.finance/apis/v1/send-txs/*` instead — see the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
 :::
 
 ---
