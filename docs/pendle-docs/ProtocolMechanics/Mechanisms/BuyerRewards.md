@@ -23,62 +23,44 @@ Only units that a wallet **bought** earn. Units that a wallet minted, or receive
 
 | Action | Earns? |
 |---|---|
-| Buy PT or YT, by a swap or a limit-order fill | Yes |
+| Buy PT or YT in any form | Yes |
 | Mint PT + YT, then sell the YT | Yes, the PT counts as bought |
-| Mint PT + YT, then sell the PT | No, minted YT never earns |
 | Mint PT + YT and keep both | No |
-| Receive PT or YT by a transfer from another wallet | No |
-| Supply bought PT to an approved money market (Morpho, Aave, an ERC-4626 vault) or a [PT Looping](../../AppGuide/PTLooping) position | Yes, for the owner of the position |
 | Provide liquidity with PT | No, PT inside an LP position does not earn |
 
 Units bought **before** the campaign starts also earn. The queue starts at the market's launch, so an early buyer holds an early place.
 
-## Reward APR and the Weekly Cap
+## Cap, Queue and Rollover
 
-An in-cap unit earns the **reward APR** `a` on its notional value, not on the price paid. One PT or one YT counts as one unit of the accounting asset: the asset that one PT redeems for at maturity.
+An in-cap unit earns the **reward APR** `a` on its notional value, not on the price paid: one PT or YT counts as one unit of the accounting asset, the asset that one PT redeems for at maturity.
 
-For example, take an asset at \$1 and a 10% reward APR. 1,000 in-cap PT earn \$100 a year, paid in the reward token. The amount stays the same if the PT cost \$0.90 each.
-
-The **weekly budget** `W` and the reward APR set the **base cap** `C₀`: the largest USD value of buys that one week's budget can pay at that APR.
+**Weekly cap.** The **weekly budget** `W` and `a` set the **base cap** `C₀`: the USD value of buys that one week can pay. `P_reward` is the reward token's USD price at the start of the week.
 
 ```Math
 C₀ = W × P_reward / ( a × 7/365 )
 ```
 
-`P_reward` is the USD price of the reward token. For example, a weekly budget of 10,000 USDC at a 10% reward APR gives a base cap of about \$5.2M. Each week sets its cap with the prices at the start of the week. The protocol can set `C₀` instead of `W`, and Pendle then works out `W` at the reward token price on the day the campaign is created.
+The protocol can set `C₀` instead of `W`, and Pendle then works out `W` at the reward token price on the day the campaign is created.
 
-## The Queue
+**Queue.** The [eligible units](#what-counts-as-a-buy) of all wallets sit in one queue as **lots**, in buy order. The cap fills from the front: those units earn, the rest wait and earn nothing. New units join at the back. Removed units leave the wallet's oldest lots first, so a partial sell gives up its best place.
 
-A wallet's **eligible units** are the units that count as bought under [What Counts as a Buy](#what-counts-as-a-buy). The queue holds the eligible units of all wallets as **lots**, in the order they joined.
-
-The campaign fills the weekly cap from the front of the queue. The units under the cap are **in cap** and earn. The other units **wait** and earn nothing. One lot can have units in cap and units that wait.
-
-![The buyer queue](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_queue.svg "Lots fill the weekly cap oldest first")
-
-In the figure, the week's cap is \$6.29M. Alice and Bob bought first, so all their PT is in cap. Carol bought last, so part of her lot waits.
-
-The queue changes when a wallet's eligible units change:
-
-- **New units join at the back.** They make a new lot behind every lot in the queue. They earn only if the cap has room after the lots in front.
-- **Removed units leave the wallet's oldest lots first.** This applies to any action that lowers the wallet's eligible units. The lots behind move up.
-
-For example, a wallet buys 100 units in week 1 and 100 units in week 3, then sells 100 units. The sell removes the week-1 lot, and the week-3 lot keeps its later place. So a partial sell gives up the wallet's best place first.
-
-## Rollover
-
-A week that does not spend its full budget does not lose it. The unspent part goes into the **pot**, and the pot raises the cap of the weeks that are left:
+**Rollover.** Budget that a week does not spend goes into a **pot**, which raises the cap of the weeks left, up to the **cap ceiling** `m × W` (default `m` = 3):
 
 ```Math
 cap of a week = W + pot ÷ weeks left          (in the reward token)
 ```
 
-Here the cap is in the reward token: the most the week can pay. The base-cap formula turns it into USD.
+### Example
 
-The cap never grows past `m × W`, the **cap ceiling**. The default `m` is 3.
+A PT campaign pays `W` = 3,000 USDC a week for 5 weeks, so the protocol deposits 15,000 USDC. Its base cap `C₀` is \$5M, so 1M in-cap PT earns 600 USDC a week: an `a` of about 3.13%, with the asset at \$1. Each action happens at the start of its week, and both figures count budget as the USD of PT it pays for.
 
-For example, a 4-week campaign has a weekly budget of 10,000 USDC. Weeks 1 and 2 spend less than their caps, so the pot grows to 8,000 USDC. Weeks 3 and 4 get a cap of 14,000 USDC, and buyers fill both. The campaign spends 4,000 + 8,000 + 14,000 + 14,000 = 40,000 USDC: the full deposit.
+![The queue, week by week](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_queue.svg "Lots fill the cap oldest first, week by week")
 
-![Rollover raises the cap](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_rollover.svg "Unspent budget raises the cap of later weeks")
+- **Weeks 1–3: under the cap.** Alice's PT from before the start counts, and so does Bob's: he minted PT + YT and sold the YT. Carol's transfer to Dave lowers Carol's lot, and Dave's PT does not join. Each week's unused cap goes to the pot and raises the cap of the weeks left: \$6M, then \$7M, then \$8M.
+- **Week 4: the cap fills.** Alice's and Erin's new lots join at the back, so 2M of Erin's lot waits.
+- **Week 5.** Alice's sale takes her oldest lot, at the front, and Bob's PT in the LP leaves his lot. The lots behind move up, so Erin moves fully into the cap. The campaign has now paid out the full deposit.
+
+![Rollover raises the cap](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_rollover.svg "Unused budget raises the cap of later weeks")
 
 ## How Rewards Are Paid
 
