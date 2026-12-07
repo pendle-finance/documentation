@@ -113,6 +113,7 @@ module.exports = {
           ],
         },
         { type: "doc", id: "Contracts/sPENDLE", label: "sPENDLE" },
+        { type: "doc", id: "Contracts/RateLimiter", label: "Rate Limiter" },
         { type: "doc", id: "Contracts/UnitAndDecimals", label: "Units and Decimals" },
       ],
     },
