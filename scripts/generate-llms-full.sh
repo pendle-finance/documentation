@@ -31,6 +31,7 @@ V2_FILES=(
   "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/Fees.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/sPENDLE.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/DynamicIncentives.md"
+  "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/BuyerRewards.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/DiscreteYield.md"
   # API integration
   "$DEV_DOCS_DIR/Backend/ApiOverview.mdx"
