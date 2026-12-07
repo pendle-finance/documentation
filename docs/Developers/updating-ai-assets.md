@@ -36,9 +36,4 @@ Run after any Boros backend deployment. Replace `<service-url>` with the appropr
 curl -s <boros-api-url>/docs-json \
   | python3 -c "import json,sys; print(json.dumps(json.load(sys.stdin), indent=2))" \
   > static/boros-dev/openapi/open-api.json
-
-# Send-txs bot
-curl -s <send-txs-bot-url>/docs-json \
-  | python3 -c "import json,sys; print(json.dumps(json.load(sys.stdin), indent=2))" \
-  > static/boros-dev/openapi/send-txs-bot.json
 ```

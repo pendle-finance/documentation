@@ -119,7 +119,7 @@ No. Order IDs are unique **per market**, not globally. The combination of **(Mar
 
 ### What is `direct-call` vs `bulk-direct-call`?
 
-Both are legacy `/send-txs-bot/*` endpoints and are **deprecated**. Use `POST /apis/v1/send-txs/bulk-calls`: it takes one or more calldatas and executes them sequentially (based on nonce). When the calldata API returns multiple entries, submit **all** of them in one request — sending only the first executes only the first operation.
+Both are legacy `/send-txs-bot/*` endpoints and are **retired**. Use `POST /apis/v1/send-txs/bulk-calls`: it takes one or more calldatas and executes them sequentially (based on nonce). When the calldata API returns multiple entries, submit **all** of them in one request — sending only the first executes only the first operation.
 
 ### What does `autoExitMarket` do?
 

@@ -44,8 +44,8 @@ The Send Txs Bot is served under `https://api-boros.pendle.finance/apis/v1/send-
 | `POST /send-txs/bulk-calls` | Submit **one or more** calldatas with sequential execution. Send a single calldata as a one-item batch. |
 | `POST /send-txs/dedicated/bulk-calls` | Same, sent by a dedicated bot in a transaction of its own. **Whitelisted accounts only**; supports `simulate`. |
 
-:::caution Legacy endpoints deprecated
-The legacy `/send-txs-bot/v2/agent/direct-call`, `/send-txs-bot/v2/agent/bulk-direct-call` and `/send-txs-bot/v2/agent/dedicated/bulk-direct-call` are **deprecated** and will be shut off. See the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
+:::caution Legacy endpoints retired
+The legacy `/send-txs-bot/v2/agent/direct-call`, `/send-txs-bot/v2/agent/bulk-direct-call` and `/send-txs-bot/v2/agent/dedicated/bulk-direct-call` are **retired**. See the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
 :::
 
 **Batching:** submit every calldata of one action in the same request — for example, the N calldatas returned by a bulk `POST /calldata-builder/agent/place-orders`, or a cancel-and-replace pair where you want them to execute in order. The batch executes sequentially.
@@ -191,7 +191,7 @@ The Send Txs Bot service uses a legacy format:
 
 ### Recovering from Network Errors (Trace + Nonce)
 
-When a Send Txs Bot submission times out or returns a network error, you can't tell whether the bot received the request. Use the trace endpoint (`POST https://api-boros.pendle.finance/apis/v1/send-txs/trace`; legacy: `/send-txs-bot/v1/agent/dedicated/trace`) to disambiguate before retrying.
+When a Send Txs Bot submission times out or returns a network error, you can't tell whether the bot received the request. Use the trace endpoint (`POST https://api-boros.pendle.finance/apis/v1/send-txs/trace`) to disambiguate before retrying.
 
 **Recommended pattern:**
 1. After a network error/timeout, poll the trace endpoint with the `agent` address and the `nonce` of the calldata you submitted.
