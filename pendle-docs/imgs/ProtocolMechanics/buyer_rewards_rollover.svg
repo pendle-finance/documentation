@@ -1,73 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A 4-week campaign with a weekly budget of 10,000 USDC. Each week's cap is 10,000 plus the pot divided by the weeks left. Week 1: pot 0, cap 10,000, spends 4,000. Week 2: pot 6,000, cap 12,000, spends 8,000. Week 3: pot 8,000, cap 14,000, spends 14,000. Week 4: pot 4,000, cap 14,000, spends 14,000." font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-label="The example campaign: 5 weeks with a base cap of $5M of PT. Each week's cap is $5M plus the pot divided by the weeks left. Week 1: pot $0M, cap $5M, 1M in cap, pays 600 USDC. Week 2: pot $4M, cap $6M, 3M in cap, pays 1,800 USDC. Week 3: pot $6M, cap $7M, 5M in cap, pays 3,000 USDC. Week 4: pot $6M, cap $8M, 8M in cap, pays 4,800 USDC. Week 5: pot $3M, cap $8M, 8M in cap, pays 4,800 USDC." font-family="Inter, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="13">
   <defs>
     <radialGradient id="glow" cx="100%" cy="100%" r="80%">
       <stop offset="0" stop-color="#1a2244"/>
       <stop offset="1" stop-color="#090d18" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect x="0" y="0" width="720" height="405" fill="#090d18"/>
-  <rect x="0" y="0" width="720" height="405" fill="url(#glow)"/>
+  <rect x="0" y="0" width="720" height="452" fill="#090d18"/>
+  <rect x="0" y="0" width="720" height="452" fill="url(#glow)"/>
   <text x="360" y="44" text-anchor="middle" font-size="24" fill="#f8f8f8">Rollover Raises the Cap</text>
-
-  <rect x="210" y="64" width="12" height="12" fill="#1be3c2"/>
-  <text x="228" y="74" fill="#c9d1e0">Spent</text>
-  <rect x="290" y="64" width="12" height="12" fill="#45547f"/>
-  <text x="308" y="74" fill="#c9d1e0">Unspent, to the pot</text>
-  <line x1="458" y1="70" x2="476" y2="70" stroke="#f8f8f8" stroke-width="2"/>
-  <text x="484" y="74" fill="#c9d1e0">Cap</text>
-
-  <line x1="150" y1="162" x2="680" y2="162" stroke="#9aa3b5" stroke-dasharray="4 4"/>
-  <text x="142" y="166" text-anchor="end" font-size="12" fill="#9aa3b5">weekly budget</text>
-
-  <rect x="158" y="222" width="84" height="40" fill="#1be3c2"/>
-  <rect x="158" y="162" width="84" height="60" fill="#45547f"/>
-  <rect x="288" y="182" width="84" height="80" fill="#1be3c2"/>
-  <rect x="288" y="142" width="84" height="40" fill="#45547f"/>
-  <rect x="418" y="122" width="84" height="140" fill="#1be3c2"/>
-  <rect x="548" y="122" width="84" height="140" fill="#1be3c2"/>
-
-  <line x1="154" y1="162" x2="246" y2="162" stroke="#f8f8f8" stroke-width="2"/>
-  <line x1="284" y1="142" x2="376" y2="142" stroke="#f8f8f8" stroke-width="2"/>
-  <line x1="414" y1="122" x2="506" y2="122" stroke="#f8f8f8" stroke-width="2"/>
-  <line x1="544" y1="122" x2="636" y2="122" stroke="#f8f8f8" stroke-width="2"/>
-  <text x="200" y="152" text-anchor="middle" font-weight="600" fill="#f8f8f8">10,000</text>
-  <text x="330" y="132" text-anchor="middle" font-weight="600" fill="#f8f8f8">12,000</text>
-  <text x="460" y="112" text-anchor="middle" font-weight="600" fill="#f8f8f8">14,000</text>
-  <text x="590" y="112" text-anchor="middle" font-weight="600" fill="#f8f8f8">14,000</text>
-
-  <g font-size="12" font-weight="600" text-anchor="middle">
-    <text x="200" y="246" fill="#090d18">4,000</text>
-    <text x="200" y="196" fill="#f8f8f8">6,000</text>
-    <text x="330" y="226" fill="#090d18">8,000</text>
-    <text x="330" y="166" fill="#f8f8f8">4,000</text>
-  </g>
-
-  <line x1="40" y1="262" x2="680" y2="262" stroke="#3a4256" stroke-width="1.5"/>
-
-  <g font-weight="600" fill="#f8f8f8" text-anchor="middle">
-    <text x="200" y="286">Week 1</text>
-    <text x="330" y="286">Week 2</text>
-    <text x="460" y="286">Week 3</text>
-    <text x="590" y="286">Week 4</text>
-  </g>
-  <line x1="40" y1="300" x2="680" y2="300" stroke="#2b3243"/>
-  <text x="40" y="320" fill="#9aa3b5">pot</text>
-  <g fill="#c9d1e0" text-anchor="middle">
-    <text x="200" y="320">0</text>
-    <text x="330" y="320">6,000</text>
-    <text x="460" y="320">8,000</text>
-    <text x="590" y="320">4,000</text>
-  </g>
-  <line x1="40" y1="334" x2="680" y2="334" stroke="#2b3243"/>
-  <text x="40" y="354" fill="#9aa3b5">cap</text>
-  <g fill="#c9d1e0" text-anchor="middle">
-    <text x="200" y="354">10,000 + 0 ÷ 4</text>
-    <text x="330" y="354">10,000 + 6,000 ÷ 3</text>
-    <text x="460" y="354">10,000 + 8,000 ÷ 2</text>
-    <text x="590" y="354">10,000 + 4,000 ÷ 1</text>
-  </g>
-
-  <g transform="translate(664,359) scale(0.75)">
+  <rect x="200" y="64" width="12" height="12" fill="#1be3c2"/>
+  <text x="218" y="74" fill="#c9d1e0">Spent</text>
+  <rect x="280" y="64" width="12" height="12" fill="#45547f"/>
+  <text x="298" y="74" fill="#c9d1e0">Unspent, to the pot</text>
+  <line x1="448" y1="70" x2="466" y2="70" stroke="#f8f8f8" stroke-width="2"/>
+  <text x="474" y="74" fill="#c9d1e0">Cap (USD of PT)</text>
+  <line x1="150" y1="180" x2="680" y2="180" stroke="#9aa3b5" stroke-dasharray="4 4"/>
+  <text x="142" y="184" text-anchor="end" font-size="12" fill="#9aa3b5">weekly budget</text>
+  <rect x="162" y="252" width="76" height="18" fill="#1be3c2"/>
+  <rect x="162" y="180" width="76" height="72" fill="#45547f"/>
+  <rect x="270" y="216" width="76" height="54" fill="#1be3c2"/>
+  <rect x="270" y="162" width="76" height="54" fill="#45547f"/>
+  <rect x="378" y="180" width="76" height="90" fill="#1be3c2"/>
+  <rect x="378" y="144" width="76" height="36" fill="#45547f"/>
+  <rect x="486" y="126" width="76" height="144" fill="#1be3c2"/>
+  <rect x="594" y="126" width="76" height="144" fill="#1be3c2"/>
+  <line x1="158" y1="180" x2="242" y2="180" stroke="#f8f8f8" stroke-width="2"/>
+  <text x="200" y="170" text-anchor="middle" font-weight="600" fill="#f8f8f8">$5M</text>
+  <text x="200" y="265.0" text-anchor="middle" font-size="11" font-weight="600" fill="#090d18">$1M</text>
+  <text x="200" y="220.0" text-anchor="middle" font-size="11" font-weight="600" fill="#f8f8f8">$4M</text>
+  <line x1="266" y1="162" x2="350" y2="162" stroke="#f8f8f8" stroke-width="2"/>
+  <text x="308" y="152" text-anchor="middle" font-weight="600" fill="#f8f8f8">$6M</text>
+  <text x="308" y="247.0" text-anchor="middle" font-size="11" font-weight="600" fill="#090d18">$3M</text>
+  <text x="308" y="193.0" text-anchor="middle" font-size="11" font-weight="600" fill="#f8f8f8">$3M</text>
+  <line x1="374" y1="144" x2="458" y2="144" stroke="#f8f8f8" stroke-width="2"/>
+  <text x="416" y="134" text-anchor="middle" font-weight="600" fill="#f8f8f8">$7M</text>
+  <text x="416" y="229.0" text-anchor="middle" font-size="11" font-weight="600" fill="#090d18">$5M</text>
+  <text x="416" y="166.0" text-anchor="middle" font-size="11" font-weight="600" fill="#f8f8f8">$2M</text>
+  <line x1="482" y1="126" x2="566" y2="126" stroke="#f8f8f8" stroke-width="2"/>
+  <text x="524" y="116" text-anchor="middle" font-weight="600" fill="#f8f8f8">$8M</text>
+  <line x1="590" y1="126" x2="674" y2="126" stroke="#f8f8f8" stroke-width="2"/>
+  <text x="632" y="116" text-anchor="middle" font-weight="600" fill="#f8f8f8">$8M</text>
+  <line x1="40" y1="270" x2="680" y2="270" stroke="#3a4256" stroke-width="1.5"/>
+  <text x="200" y="294" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 1</text>
+  <text x="308" y="294" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 2</text>
+  <text x="416" y="294" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 3</text>
+  <text x="524" y="294" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 4</text>
+  <text x="632" y="294" text-anchor="middle" font-weight="600" fill="#f8f8f8">Week 5</text>
+  <line x1="40" y1="308" x2="680" y2="308" stroke="#2b3243"/>
+  <text x="40" y="328" fill="#9aa3b5">pot</text>
+  <text x="200" y="328" text-anchor="middle" font-size="12" fill="#c9d1e0">0</text>
+  <text x="308" y="328" text-anchor="middle" font-size="12" fill="#c9d1e0">$4M</text>
+  <text x="416" y="328" text-anchor="middle" font-size="12" fill="#c9d1e0">$6M</text>
+  <text x="524" y="328" text-anchor="middle" font-size="12" fill="#c9d1e0">$6M</text>
+  <text x="632" y="328" text-anchor="middle" font-size="12" fill="#c9d1e0">$3M</text>
+  <line x1="40" y1="342" x2="680" y2="342" stroke="#2b3243"/>
+  <text x="40" y="362" fill="#9aa3b5">cap</text>
+  <text x="200" y="362" text-anchor="middle" font-size="12" fill="#c9d1e0">$5M + 0 ÷ 5</text>
+  <text x="308" y="362" text-anchor="middle" font-size="12" fill="#c9d1e0">$5M + $4M ÷ 4</text>
+  <text x="416" y="362" text-anchor="middle" font-size="12" fill="#c9d1e0">$5M + $6M ÷ 3</text>
+  <text x="524" y="362" text-anchor="middle" font-size="12" fill="#c9d1e0">$5M + $6M ÷ 2</text>
+  <text x="632" y="362" text-anchor="middle" font-size="12" fill="#c9d1e0">$5M + $3M ÷ 1</text>
+  <line x1="40" y1="376" x2="680" y2="376" stroke="#2b3243"/>
+  <text x="40" y="396" fill="#9aa3b5">USDC paid</text>
+  <text x="200" y="396" text-anchor="middle" font-size="12" fill="#c9d1e0">600</text>
+  <text x="308" y="396" text-anchor="middle" font-size="12" fill="#c9d1e0">1,800</text>
+  <text x="416" y="396" text-anchor="middle" font-size="12" fill="#c9d1e0">3,000</text>
+  <text x="524" y="396" text-anchor="middle" font-size="12" fill="#c9d1e0">4,800</text>
+  <text x="632" y="396" text-anchor="middle" font-size="12" fill="#c9d1e0">4,800</text>
+  <g transform="translate(664,412) scale(0.75)">
     <circle cx="23.04" cy="25.19" r="12.91" fill="#ffffff" fill-opacity="0.5"/>
     <rect x="16.45" y="13.66" width="1.58" height="18.39" fill="#ffffff"/>
     <circle cx="17.23" cy="37.45" r="7.1" fill="#ffffff"/>
