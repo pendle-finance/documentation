@@ -26,7 +26,7 @@ The form shows **Exit limit reached** and how much you can exit now. You can:
 - **Wait.** The limit refills on its own, up to the full amount within an hour. An exit larger than the full limit needs a higher limit, or several smaller exits.
 - **Request a higher limit**, as below.
 
-<figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/limit-reached.png" alt="Selling PT above the exit limit" width="360" /><figcaption><p>Selling PT above the exit limit</p></figcaption></figure>
+<figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/limit-reached.png" alt="Selling PT above the exit limit" width="360" /></figure>
 
 ## Requesting a Higher Limit
 
@@ -35,16 +35,16 @@ The form shows **Exit limit reached** and how much you can exit now. You can:
    - **Sign a message** (default). Free: no gas, one signature in your wallet.
    - **Send a transaction.** Costs gas. Use this for a Safe, or if you want an on-chain record.
 
-   <figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/request-form.png" alt="Requesting a higher limit" width="360" /><figcaption><p>Requesting a higher limit</p></figcaption></figure>
+   <figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/request-form.png" alt="Requesting a higher limit" width="360" /></figure>
 
 3. Click **Sign request** or **Send transaction**.
 4. The form shows **Request sent** with the time, and the button shows **In review**. Requests are usually approved within a few minutes. You can leave the page. The app notifies you with **Higher limit approved** and a **Go to trade** link, in the browser you sent the request from.
 
-   <figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/in-review.png" alt="A request in review" width="360" /><figcaption><p>A request in review</p></figcaption></figure>
+   <figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/in-review.png" alt="A request in review" width="360" /></figure>
 
 5. Once approved, the form shows **Higher limit approved** and how much you can now exit. Make your exit as usual.
 
-   <figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/approved.png" alt="Higher limit approved" width="360" /><figcaption><p>Higher limit approved</p></figcaption></figure>
+   <figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/approved.png" alt="Higher limit approved" width="360" /></figure>
 
 A higher limit applies to the wallet that requested it. Any exit you make from that asset in the Pendle app after approval uses it, including small exits. An unused higher limit expires after a few hours.
 
@@ -52,7 +52,7 @@ A higher limit applies to the wallet that requested it. Any exit you make from t
 
 If a request is still in review after about 15 minutes, the form shows **Taking longer than usual**. You can click **Use** to exit what fits now, or **Contact support** to open the support tab of the [in-app chat](./InAppChat). The limit also refills over time.
 
-<figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/taking-longer.png" alt="A request taking longer than usual" width="360" /><figcaption><p>A request taking longer than usual</p></figcaption></figure>
+<figure><img src="/pendle-docs/imgs/AppGuide/exit-limit/taking-longer.png" alt="A request taking longer than usual" width="360" /></figure>
 
 ## If It Is Not Approved
 
