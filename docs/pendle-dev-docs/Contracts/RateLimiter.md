@@ -18,11 +18,11 @@ Both are deployed at the same address on Ethereum, Arbitrum, Base, BNB Chain, Hy
 
 ## Overview
 
-`PendleRateLimiter` caps how much SY can be redeemed into tokens per hour, per SY and per chain, as a catch-all defence against exploits. Every SY with the rate limiter reports each mint and burn to it through `onMint` and `onBurn`. Only **`SY.redeem`** (SY burned for a token) is limited. Transfers, minting and redeeming PT and YT to SY, market swaps, adding liquidity and any exit that ends in SY are never limited.
+`PendleRateLimiter` caps how much SY can be redeemed into tokens per hour, per SY and per chain, as a catch-all defence against protocol exploits. Every rate-limited SY reports each mint and burn through `onMint` and `onBurn`. Only **`SY.redeem`** (SY burned for a token) is limited. Transfers, minting, redeeming PT and YT to SY, market swaps, adding liquidity, and any exit that ends in SY are never rate limited.
 
 A redemption larger than the room left reverts with `BurnLimitExceeded`. Large holders can get a burn quota: extra room for their own account. See [Rate Limiter](/pendle-v2/ProtocolMechanics/RateLimiter) in the user docs for the policy.
 
-The limiter is rolling out SY by SY. `isRateLimited(sy)` tells you whether an SY is metered.
+The limiter is rolling out SY by SY. Use `isRateLimited(sy)` to check whether an SY is metered.
 
 ## Core Concepts
 
@@ -53,7 +53,7 @@ struct RateLimitData {
 available = capacity − netBurn(now)
 ```
 
-Burns raise `netBurn`, mints lower it. Current windows: burns decay over 1 hour, mint credit over 6 hours.
+Burns raise `netBurn`; mints lower it. Current windows: burns decay over 1 hour, mint credit over 6 hours.
 
 ### Who Is Charged
 
@@ -78,7 +78,7 @@ function availableBurn(address token) external view returns (uint256);
 ```
 
 :::caution
-`availableBurn(sy)` covers the SY's own meter only. A burn must also fit `availableBurn(address(0))` for its USD value, and the caller's `burnQuota` comes on top. For an SY that is not rate limited, the value means nothing: check `isRateLimited` first.
+`availableBurn(sy)` covers the SY's own meter only. A burn must also fit `availableBurn(address(0))` for its USD value. The caller's `burnQuota` is additional room on top. For an SY that is not rate limited, the return value means nothing: check `isRateLimited` first.
 :::
 
 ### `burnQuota`
@@ -91,7 +91,7 @@ function burnQuota(address token, address account) external view returns (uint25
 
 ### `requestBurnQuota`
 
-On the **PendleRouter**. Asks Pendle for a burn quota of `amount` SY shares on `token`, for `msg.sender`. In the Pendle app, **Request a higher limit** offers a free signed message or this transaction (see [Exit Limit](/pendle-v2/AppGuide/ExitLimit)). Contracts must call it themselves. The request is checked within minutes. If approved, the quota appears in `burnQuota(token, msg.sender)` and stays valid for a few hours.
+On the **PendleRouter**. Requests a burn quota of `amount` SY shares on `token` for `msg.sender`. In the Pendle app, **Request a higher limit** can send a free signed message or this transaction (see [Exit Limit](/pendle-v2/AppGuide/ExitLimit)). Contracts must call it themselves. Requests are usually checked within minutes. If approved, the quota appears in `burnQuota(token, msg.sender)` and stays valid for a few hours.
 
 ```solidity
 function requestBurnQuota(address token, uint256 amount, bytes calldata optData) external;
@@ -107,7 +107,7 @@ function requestBurnQuota(address token, uint256 amount, bytes calldata optData)
 
 | Error | Selector | Condition |
 |---|---|---|
-| `BurnLimitExceeded(address token, address account, uint256 requested, uint256 available, bool isAggregate)` | `0xbf881cef` | The burn, after quota, exceeds the room. `isAggregate = false`: the SY's meter, amounts in shares. `true`: the chain's meter, amounts in 18-decimal USD. `account` is who was charged. |
+| `BurnLimitExceeded(address token, address account, uint256 requested, uint256 available, bool isAggregate)` | `0xbf881cef` | After quota, the burn exceeds the room left. `isAggregate = false`: the SY's meter, amounts in shares. `isAggregate = true`: the chain's meter, amounts in 18-decimal USD. `account` is who was charged. |
 | `BurnAccountNotSet(address redeemer)` | `0x2ed58016` | A trusted redeemer returned `address(0)` from `burnAccount()` |
 
 ## Events
@@ -128,7 +128,7 @@ event RequestBurnQuota(address indexed caller, address indexed token, uint256 am
 
 ## Trusted Redeemers
 
-A contract that redeems SY for many users, such as a vault, is charged as itself, so all its users share one account and none of their quotas apply. A **trusted redeemer** fixes that: it implements `IPTrustedRedeemer.burnAccount()`, returning the user each redemption is for, and the rate limiter charges that user instead. Being trusted never bypasses the limit; it only changes whose quota a burn spends.
+A contract that redeems SY for many users, such as a vault, is charged as itself. All of its users then share one account, and none of their quotas apply. A **trusted redeemer** fixes that: it implements `IPTrustedRedeemer.burnAccount()`, returning the user each redemption is for, and the rate limiter charges that user instead. Being trusted never bypasses the limit; it only changes whose quota a burn spends.
 
 To become a trusted redeemer, contact the Pendle team on the [developer channels](../Overview.md#stay-connected).
 
@@ -175,9 +175,9 @@ if (err?.name === "BurnLimitExceeded") {
 
 ## FAQ
 
-### Is exiting to SY limited?
+### Is exiting to SY rate limited?
 
-No. Only `SY.redeem` into a token burns SY. `redeemPyToSy`, `exitPostExpToSy` and the other `*ToSy` functions are never limited.
+No. Only `SY.redeem` into a token burns SY. `redeemPyToSy`, `exitPostExpToSy` and the other `*ToSy` functions are never rate limited.
 
 ### My contract calls the PendleRouter. Whose quota applies?
 
