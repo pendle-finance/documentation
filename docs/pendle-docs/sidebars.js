@@ -43,6 +43,7 @@ module.exports = {
         },
         { type: "doc", id: "ProtocolMechanics/NegativeYield", label: "Negative Yield" },
         { type: "doc", id: "ProtocolMechanics/DiscreteYield", label: "Discrete Yield" },
+        { type: "doc", id: "ProtocolMechanics/RateLimiter", label: "Rate Limiter" },
         { type: "doc", id: "ProtocolMechanics/PendleMarketAPYCalculation", label: "APY Calculation" }
       ],
     },
@@ -63,6 +64,7 @@ module.exports = {
         { type: "doc", id: "AppGuide/EcosystemVaults", label: "Ecosystem Vaults", customProps: { icon: "account_balance" } },
         { type: "doc", id: "AppGuide/Pool", label: "Pool", customProps: { icon: "water" } },
         { type: "doc", id: "AppGuide/RollOver", label: "Roll Over", customProps: { icon: "restart_alt" } },
+        { type: "doc", id: "AppGuide/ExitLimit", label: "Exit Limit", customProps: { icon: "schedule" } },
         { type: "doc", id: "AppGuide/Dashboard", label: "Dashboard", customProps: { icon: "dashboard" } },
         { type: "doc", id: "AppGuide/Claim", label: "Claim", customProps: { icon: "redeem" } },
         { type: "doc", id: "AppGuide/Pencosystem", label: "Pencosystem", customProps: { icon: "hub" } },
