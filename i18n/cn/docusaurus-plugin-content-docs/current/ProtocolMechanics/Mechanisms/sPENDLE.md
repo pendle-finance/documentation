@@ -15,13 +15,17 @@ PENDLE 可即时以 1:1 的比例质押获得 sPENDLE。sPENDLE **不会**随时
 - Pendle 生态系统内的投票权
 - 满足活跃参与标准的情况下，按比例获得奖励分配
 
-sPENDLE 可在 14 天取款等待期后以 1:1 解质押换回 PENDLE，或支付 5% 手续费立即解质押。
+sPENDLE 可在 14 天冷却期后以 1:1 解质押换回 PENDLE，或支付 5% 手续费立即解质押。冷却期结束后，需在 Pendle dApp 中领取 PENDLE。
 
 ## 活跃参与资格
 
 sPENDLE 持有者需保持活跃状态，才能在特定 epoch（周期）内获得奖励。
 
 只有在有 Pendle 协议提案（PPP）期间未参与投票，才会被视为非活跃。在没有 PPP 的周期内，所有 sPENDLE 均视为活跃并有资格获得奖励。部署至符合条件的 DeFi 集成中的 sPENDLE 也始终被视为活跃。
+
+:::info
+目前尚无 PPP，因此所有 sPENDLE 均视为活跃并有资格获得奖励。在出现 PPP 之前，无需任何操作。
+:::
 
 ## sPENDLE 收益
 

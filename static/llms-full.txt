@@ -2,7 +2,7 @@
 
 > This file contains all Pendle V2 and Boros documentation concatenated for AI consumption.
 > Sources: https://docs.pendle.finance/pendle-v2 | https://docs.pendle.finance/pendle-v2-dev | https://docs.pendle.finance/boros-docs | https://docs.pendle.finance/boros-dev
-> Generated: 2026-11-22
+> Generated: 2026-12-12
 
 ---
 
@@ -764,6 +764,81 @@ If a user does not redeem their PT or LP position after maturity, the underlying
 
 ---
 
+# sPENDLE
+
+sPENDLE is Pendle’s native governance token that distributes protocol rewards for active participation in the ecosystem. As a staked version of PENDLE, sPENDLE aligns the interest of various stakeholders while contributing to token stability and overall robustness of the Pendle protocol.
+
+## Staking and Unstaking
+PENDLE may be staked to receive sPENDLE instantly at a 1:1 ratio. sPENDLE **does not** increase in value over time.
+
+sPENDLE held in a user’s wallet is eligible for:
+- Voting power within the Pendle ecosystem
+- Pro-rata share of reward distributions if they meet the active participation criteria
+
+sPENDLE can be unstaked for PENDLE 1:1 after a 14-day cooldown, or immediately for a 5% fee. After the cooldown, the PENDLE must be claimed from the Pendle dApp.
+
+## Active Participation & Eligibility
+sPENDLE holders must be active to receive rewards during a given epoch.
+
+sPENDLE holders are only considered inactive if they fail to vote during a period when a Pendle Protocol Proposal (PPP) is available. During a period without a PPP, all sPENDLE is considered active and eligible for rewards. sPENDLE deployed to eligible DeFi integrations are also considered active at all times.
+
+:::info
+No PPP is available yet, so all sPENDLE is currently considered active and eligible for rewards. No action is needed until a PPP is available.
+:::
+
+## sPENDLE Yields
+80% of Pendle V2 fees from **Yield** and **Swap Fees** are allocated to PENDLE token buybacks. Up to 100% of repurchased PENDLE will be distributed to active sPENDLE holders in the form of sPENDLE. Airdrops that Pendle Protocol receives as a result of fees from points-bearing assets will be distributed in kind (i.e. not used for buyback).
+
+*Buybacks for the current epoch are sourced from fees from the previous epoch are executed using a 1-hourly TWAP throughout the current epoch.*
+
+Rewards from buybacks and point are distributed every 2 weeks and may be claimed from the Pendle dApp at any time.
+
+## Buyback execution
+Protocol fees are harvested every 2 weeks and deposited into the buyback contract. Once funded, the contract executes PENDLE purchases over the subsequent week using a 1-hourly TWAP.
+
+Buy back contract: [0x9e08C5499f953C6297A7755BcBcEd383b606896b](https://etherscan.io/address/0x9e08C5499f953C6297A7755BcBcEd383b606896b)
+
+## Accounting
+
+### Voting Power
+A snapshot of sPENDLE balances is taken whenever a PPP is created and determines the voting power of each user. Voting power for virtual sPENDLE balance is equal to the underlying PENDLE locked in the vePENDLE contract.
+
+sPENDLE held in whitelisted smart contracts is excluded from voting snapshots.
+
+*Example: A holder with 5% of snapshotted sPENDLE receives 5% of that proposal’s votes.*
+
+### Reward Distribution
+A snapshot of active sPENDLE balances is taken every 14-days. This includes virtual sPENDLE balances. Rewards are claimable via sPENDLE dashboard (merkle distribution)".
+
+*Example: A holder with 10% of total active sPENDLE receives 10% of that epoch’s rewards.*
+
+Rewards are distributed pro-rata to active sPENDLE holders.
+
+
+# vePENDLE Loyalty Bonus
+
+![vePENDLE bonus timeline](/pendle-docs/imgs/ProtocolMechanics/vependle_bonus_timeline.png "vePENDLE Bonus Timeline")
+
+__January 20th__
+- sPENDLE staking goes live
+
+__January 29th, 00:00 UTC__
+- vePENDLE locks paused
+- Snapshot of locked balance and lock duration (for virtual sPENDLE calculation)
+- New PENDLE incentive structure commences (see [Algorithmic Incentive Module](./Incentives))
+
+![vePENDLE bonus decay](/pendle-docs/imgs/ProtocolMechanics/vependle_bonus_decay.png "vePENDLE Bonus Decay")
+
+During this period, existing vePENDLE holders receive a virtual sPENDLE balance based on their PENDLE locked and time to full unlock during the snapshot at 00:00 UTC, January 29th. This virtual sPENDLE balance is non-transferable.
+
+The maximum multiplier is 4x for 2 years to unlock (i.e. maximum unlock) and decays to 1x by the unlock date, after which the virtual sPENDLE balance expires. To continue receiving sPENDLE benefits, vePENDLE holders must redeem their locked PENDLE and stake it as sPENDLE.
+
+![vePENDLE multiplier illustration](/pendle-docs/imgs/ProtocolMechanics/vependle_bonus_illustration.png "vePENDLE Multiplier Illustration")
+
+Once all users are fully unlocked, sPENDLE will be the sole governance and revenue token of the Pendle ecosystem.
+
+---
+
 
 # Dynamic Incentives
 
@@ -847,8 +922,8 @@ The joint peak `h*` matters because YT and PT can both pay at the same TVL: char
 
 A DIC campaign is **not** fully pre-paid. It runs on a topped-up runway, which keeps a protocol's capital efficient while still guaranteeing solvency.
 
-- **Entry deposit.** Before a campaign may start paying, it must hold at least **20% of the Total budget** (or one epoch's worth, whichever is larger, so even a short campaign is covered for its first epoch). This is the entry ticket that stops a campaign from advertising a rate it has not funded.
-- **Minimum funding required.** At any moment the campaign must hold enough to cover what it has already spent plus the maximum the next epoch could cost. This is the **runway** rule, and it uses the Cap-based worst case so it stays solvent even if TVL runs to the Cap during the coming epoch.
+- **Entry deposit.** Before a campaign may start paying, it must hold **one epoch's ceiling plus 10% of the Total budget**: the most one week can cost at the Funded Cap, plus a margin. It never has to hold more than the Total budget, and near maturity the requirement shrinks to the most the remaining time can cost. This is the entry ticket that stops a campaign from advertising a rate it has not funded.
+- **Minimum funding required.** At any moment the campaign must hold what it has already paid out and owes, plus the same runway: one epoch's ceiling plus 10% of the Total budget (capped at the most the time left to maturity can cost), and never more than the Total budget in all. The epoch ceiling uses the Cap-based worst case, so the campaign stays solvent even if TVL runs to the Cap during the coming epoch.
 - **Top-ups.** A protocol can add reward tokens at any time, including through a shareable public deposit link that requires only a connected wallet.
 - **Auto pause / resume.** If holdings fall below the minimum funding required, the campaign automatically **pauses** and stops accruing rewards; a top-up brings it back. A campaign can also be paused if its on-chain SY cap and the campaign's Cap fall out of sync, or manually by an operator.
 
@@ -891,7 +966,7 @@ At `h* = $75M` (75% of the way to the End Target):
 Total budget ≈ $75M × 3.00% × (70 / 365) ≈ $431,500  (in reward-token value)
 ```
 
-So the protocol must commit roughly **$431.5k** of the reward token for the full campaign, deposit at least **~$86k** (20%) before it can go live, and keep at least one epoch's ceiling (~**$43k/week**) of runway on hand as the campaign runs. Early depositors enjoy the full 5% PT sweetener while the pool is small; as liquidity approaches the End Target the PT reward fades and the YT reward climbs to its 2% maximum.
+So the protocol must commit roughly **$431.5k** of the reward token for the full campaign, deposit at least **~$86k** (one epoch's ceiling of ~$43k plus 10% of the budget, ~$43k) before it can go live, and keep that same runway on hand, on top of what it has paid out, as the campaign runs. Early depositors enjoy the full 5% PT sweetener while the pool is small; as liquidity approaches the End Target the PT reward fades and the YT reward climbs to its 2% maximum.
 
 ## Parameters at a Glance
 
@@ -905,7 +980,104 @@ So the protocol must commit roughly **$431.5k** of the reward token for the full
 | **`rewardTokenPerSy`** | The SY → reward-token conversion, pinned at creation. |
 | **Maturity (weeks)** | Campaign duration, from start to the market's maturity. |
 | **Total budget** | Reward tokens needed to honour the worst case up to the Cap (derived from the Cap). |
-| **Minimum funding required** | Reward tokens the campaign must hold right now to keep paying (spent-to-date + next epoch's ceiling, with a 20%-of-budget entry floor). |
+| **Minimum funding required** | Reward tokens the campaign must hold right now to keep paying (paid out and owed to date + next epoch's ceiling + 10% of the Total budget, never more than the Total budget). |
+
+---
+
+
+# Buyer Rewards
+
+A **Buyer Reward** campaign pays an extra APR to wallets that **buy** PT or YT on one Pendle market. A protocol funds the campaign with one **reward token**. Each week, the campaign pays up to a **weekly cap**, and the earliest buys fill the cap first.
+
+One campaign covers one side: PT or YT. A market can run one PT campaign and one YT campaign at the same time.
+
+## How It Works
+
+1. A protocol deposits the reward budget and sets a reward APR.
+2. Wallets buy PT or YT. Each buy joins a queue, in buy order.
+3. Each week, the budget and the APR set a cap. The oldest buys fill the cap first.
+4. Units in cap earn the reward APR. Units past the cap wait and earn nothing.
+5. Budget that a week does not spend raises the cap of later weeks.
+6. Buyers claim their rewards after each week ends.
+
+## What Counts as a Buy
+
+Only units that a wallet **bought** earn. Units that a wallet minted, or received from another wallet, do not earn.
+
+| Action | Earns? |
+|---|---|
+| Buy PT or YT in any form | Yes |
+| Mint PT + YT, then sell the YT | Yes, the PT counts as bought |
+| Mint PT + YT and keep both | No |
+| Provide liquidity with PT | No, PT inside an LP position does not earn |
+
+Units bought **before** the campaign starts also earn. The queue starts at the market's launch, so an early buyer holds an early place.
+
+## Cap, Queue and Rollover
+
+An in-cap unit earns the **reward APR** `a` on its notional value, not on the price paid: one PT or YT counts as one unit of the accounting asset, the asset that one PT redeems for at maturity.
+
+**Weekly cap.** The **weekly budget** `W` and `a` set the **base cap** `C₀`: the USD value of buys that one week can pay. `P_reward` is the reward token's USD price at the start of the week.
+
+```Math
+C₀ = W × P_reward / ( a × 7/365 )
+```
+
+The protocol can set `C₀` instead of `W`, and Pendle then works out `W` at the reward token price on the day the campaign is created.
+
+**Queue.** The [eligible units](#what-counts-as-a-buy) of all wallets sit in one queue as **lots**, in buy order. The cap fills from the front: those units earn, the rest wait and earn nothing. New units join at the back. Removed units leave the wallet's oldest lots first, so a partial sell gives up its best place.
+
+**Rollover.** Budget that a week does not spend goes into a **pot**, which raises the cap of the weeks left, up to the **cap ceiling** `m × W` (default `m` = 3):
+
+```Math
+cap of a week = W + pot ÷ weeks left          (in the reward token)
+```
+
+### Example
+
+A PT campaign pays `W` = 3,000 USDC a week for 5 weeks, so the protocol deposits 15,000 USDC. Its base cap `C₀` is \$5M, so 1M in-cap PT earns 600 USDC a week: an `a` of about 3.13%, with the asset at \$1. Each action happens at the start of its week, and both figures count budget as the USD of PT it pays for.
+
+![The queue, week by week](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_queue.svg "Lots fill the cap oldest first, week by week")
+
+- **Weeks 1–3: under the cap.** Alice's PT from before the start counts, and so does Bob's: he minted PT + YT and sold the YT. Carol's transfer to Dave lowers Carol's lot, and Dave's PT does not join. Each week's unused cap goes to the pot and raises the cap of the weeks left: \$6M, then \$7M, then \$8M.
+- **Week 4: the cap fills.** Alice's and Erin's new lots join at the back, so 2M of Erin's lot waits.
+- **Week 5.** Alice's sale takes her oldest lot, at the front, and Bob's PT in the LP leaves his lot. The lots behind move up, so Erin moves fully into the cap. The campaign has now paid out the full deposit.
+
+![Rollover raises the cap](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_rollover.svg "Unused budget raises the cap of later weeks")
+
+## How Rewards Are Paid
+
+The campaign pays once a week, in the reward token. After each week ends, its rewards go into Pendle's standard Merkle distribution.
+
+Buyers claim them from the [Pendle Dashboard](https://app.pendle.finance/trade/dashboard/overview), together with their other yield and rewards. The [Claim](../../AppGuide/Claim) guide shows the steps. A buyer does not need to claim each week: unclaimed rewards add up.
+
+## How Rewards Appear in the App
+
+The app adds the reward APR to the APY of the side that the campaign covers:
+
+- **PT campaign.** An extra APY beside the PT Fixed APY.
+- **YT campaign.** An extra APY beside the YT Long Yield APY. The Underlying APY chart for YT also includes it.
+
+The app shows the APR of in-cap units. Units past the cap earn nothing until they move into the cap.
+
+## For Protocols
+
+- **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete.
+- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the last week is paid.
+- **One campaign per side.** A market runs at most one PT campaign and one YT campaign at a time.
+- **No overlap with DIC.** A market with a [DIC](./DynamicIncentives) campaign, also a draft or a paused one, cannot get a new Buyer Reward campaign until the DIC campaign ends.
+- **End date.** The campaign ends at or before the market's maturity.
+
+## Parameters at a Glance
+
+| Parameter | Meaning |
+|---|---|
+| **Side** | PT or YT. |
+| **Reward token** | The token the protocol deposits and buyers receive. |
+| **Reward APR (`a`)** | The APR on the notional value of in-cap units. |
+| **Weekly budget (`W`)** | What one week can pay, in the reward token. |
+| **Base cap (`C₀`)** | The USD value of buys that `W` pays at APR `a` for one week. |
+| **Cap ceiling (`m`)** | The cap never passes `m × W`. Default 3. |
 
 ---
 
@@ -1001,6 +1173,101 @@ The YT reserve holds at 2,000 all year; the market's SY reserve is empty until A
 
 **What happens to the forfeited yield?** It goes to the Pendle treasury. It is never handed to the holders who stayed, because that would pay them more than their own positions generated.
 
+
+---
+
+
+# Rate Limiter
+
+The **rate limiter** protects funds on Pendle by capping abnormally large outflows within a short window. It is a catch-all defence against unforeseen protocol exploits: even if one ever hit a Pendle contract, only a limited amount could leave each hour, and the team would have time to respond.
+
+Normal use is not expected to be affected. Only exits from Pendle into another token count, and everyday exits sit far below the limit.
+
+## Why It Exists
+
+Every PT, YT and LP position is backed by the underlying asset held in its [SY](./YieldTokenization/SY). If a flaw ever let someone create positions without depositing, they could redeem the real assets behind everyone else's positions. An exploit like that can complete in one transaction.
+
+Pendle can pause a market in an emergency, and it works: during the Penpie exploit in September 2024, a pause protected around \$105M. But a pause comes after the first transaction. The rate limiter makes sure that first transaction cannot take everything, which buys the time a pause needs.
+
+## What Counts
+
+Only one step counts toward the limit: **leaving Pendle into a token**, for example when you:
+
+- sell PT, YT or LP for a token such as USDC or ETH,
+- redeem matured PT into a token,
+- zap out of a pool into a token,
+- unwrap SY into a token,
+- roll over, or buy and zap, into PT, YT or LP of another asset,
+- have a limit order filled that pays you in a token.
+
+Everything else never counts: trades within the same asset, placing limit orders, minting, adding liquidity with a token, and transfers.
+
+## The Limits
+
+Each asset has its own hourly limit, shown in the app as the **exit limit**. Each chain has one more limit on top:
+
+| Limit | Current size |
+|---|---|
+| **Per asset** | About the greater of \$1M or 10% of the asset's supply on Pendle, per hour, adjusted as supply changes |
+| **Per chain** | \$25M per hour |
+
+- **Room refills on its own.** Room used by an exit comes back gradually, up to the full amount within an hour.
+- **Nothing is lost at the limit.** A transaction larger than the room left does not go through, and your position stays as it was. At most, you pay the gas of the failed transaction.
+
+## Large Exits
+
+Large, legitimate exits are covered:
+
+- If you have held a large position for a long time, you already have a higher limit. You can exit in full without requesting one. That higher limit follows the holding: if the position leaves the wallet, it no longer applies.
+- **Legitimate bursts of exits** are cleared automatically, usually within minutes, so the limit opens again for the next exit. Exits that look exploit-like do not get that fast clear: they wait on the hourly refill, and may be reviewed.
+- **Any holder** can click **Request a higher limit** in the trade form. Requests are usually approved within a few minutes. See [Exit Limit](../AppGuide/ExitLimit) for the steps.
+
+A holding is treated as legitimate when it came from putting matching value into Pendle, such as a mint from deposited assets, a swap, or an order fill. Positions held as collateral in money markets keep that status.
+
+## What It Does Not Do
+
+The rate limiter can only limit how fast funds exit into other tokens, for everyone at once. It cannot:
+
+- freeze, seize or move anyone's funds,
+- target or restrict a wallet: every wallet shares the same limits, and a higher limit only ever adds room,
+- intervene in an individual wallet compromise,
+- change prices, yields, fees, or the oracles money markets use to price PT.
+
+## Rollout
+
+Every SY gets the rate limiter through the same small change: the SY reports each deposit and exit to the rate limiter, and nothing else changes.
+
+- **Upgradeable SYs** are upgraded in place. The address and interface stay the same, so integrations keep working.
+- **SYs that cannot be upgraded** keep running unchanged until their current markets mature. From the next maturity, new markets use a new SY with the rate limiter.
+- **New SYs** include it from the start.
+
+The rate limiter contracts were audited by WatchPug in October 2026. Integrators: see the [developer docs](/pendle-v2-dev/Contracts/RateLimiter).
+
+## FAQ
+
+**Will the rate limiter affect me?** Normal use is not expected to be affected. The limits sit well above normal activity, and large holders and legitimate large exits are covered automatically, as described in [Large Exits](#large-exits).
+
+**What happens if my exit is above the limit?** The trade form shows **Exit limit reached** and how much you can exit now. You can exit that much now, wait for the limit to refill within the hour, or request a higher limit. See [Exit Limit](../AppGuide/ExitLimit).
+
+**What happens at maturity?** Redeeming matured PT works as usual. Maturity exits are legitimate exits, covered as described in [Large Exits](#large-exits).
+
+**I hold a large position. Can I exit in full?** Yes. If you have held a large position for a long time, you already have a higher limit. Otherwise, [request a higher limit](../AppGuide/ExitLimit) from the trade form.
+
+**What if the underlying protocol is hacked?** The rate limiter protects Pendle's own contracts. It does not remove underlying issuer or asset risk: PT and YT still follow the underlying asset. Holders with legitimate positions are not trapped either. Those exits are covered as described in [Large Exits](#large-exits), and you can always exit what fits as the limit refills.
+
+**What about liquidations in money markets?** Liquidations themselves are unaffected. Selling seized PT into a token is subject to the exit limit like any other exit: a single redemption can usually fit under about 10% of the asset's supply on Pendle, and a larger one can be split (money markets such as Morpho already support that). Seized collateral keeps the borrower's legitimacy status, so those exits are cleared as described in [Large Exits](#large-exits). If you [loop PT](../AppGuide/PTLooping), the rate limiter does not change your health factor, the oracle, or when a position can be liquidated.
+
+**Does it affect trading?** Rarely. Trades within the same asset, placing limit orders, minting and adding liquidity never count. Only exits from an asset into another token do, such as selling PT for USDC, including a limit-order fill that pays out in a token.
+
+**Can Pendle use the rate limiter to freeze my funds?** No. It can only limit how fast funds exit into other tokens, for everyone at once. It cannot move funds, single out a wallet, or stop transfers and trades.
+
+**What if Pendle's systems go offline?** The limit refills on its own every hour, on-chain, with no one involved. In the worst case, holders can still exit, together, up to the hourly limit.
+
+**My wallet was compromised. Can the rate limiter stop the thief?** No. It cannot block or single out a wallet, and a thief's exit is treated like any other.
+
+**Why not just pause instead?** Pausing remains Pendle's emergency stop, and the two work together. A pause needs time to trigger, while an exploit can complete in one transaction. The rate limiter makes sure there is still something left to protect when the pause lands.
+
+**Which assets have the rate limiter?** It is rolling out SY by SY, as described in [Rollout](#rollout). The [developer docs](/pendle-v2-dev/Contracts/RateLimiter) show how to check any SY on-chain.
 
 ---
 
@@ -3165,6 +3432,197 @@ Prefer `getPtToSy` for maximum trustlessness — the PT→SY rate is natively gu
 - [YieldTokenization](../YieldTokenization/YieldTokenization.md) — how SY is split into PT and YT
 - [PYLpOracle](../Oracle/PYLpOracle.md) — TWAP oracle for pricing PT, YT, and LP
 - [Rewards](../LiquidityMining/Rewards.md) — full reward accounting model for SY, YT, and LP holders
+
+---
+
+
+# Rate Limiter
+
+**Contracts:**
+- [`PendleRateLimiter`](https://github.com/pendle-finance/pendle-core-v2-public/blob/main/contracts/rate-limit/PendleRateLimiter.sol) and [`RateLimitLib`](https://github.com/pendle-finance/pendle-core-v2-public/blob/main/contracts/rate-limit/RateLimitLib.sol)
+- [`PendleTokenPriceRegistry`](https://github.com/pendle-finance/pendle-core-v2-public/blob/main/contracts/rate-limit/PendleTokenPriceRegistry.sol)
+- Interfaces: [`IPRateLimiter`](https://github.com/pendle-finance/pendle-core-v2-public/blob/main/contracts/interfaces/IPRateLimiter.sol), [`IPTrustedRedeemer`](https://github.com/pendle-finance/pendle-core-v2-public/blob/main/contracts/interfaces/IPTrustedRedeemer.sol)
+
+| Contract | Address | Key in `{chainId}-core.json` |
+|---|---|---|
+| `PendleRateLimiter` | `0x94604284c47e0308526687798185346f8Ea0440C` | `rateLimiter` |
+| `PendleTokenPriceRegistry` | `0x008aDd9978E014135A0CbE2A40A074Da1c877753` | `tokenPriceRegistry` |
+
+Both are deployed at the same address on Ethereum, Arbitrum, Base, BNB Chain, HyperEVM, Plasma, Monad, X Layer and Robinhood Chain. See [Deployments](../Deployments.md).
+
+## Overview
+
+`PendleRateLimiter` caps how much SY can be redeemed into tokens per hour, per SY and per chain, as a catch-all defence against protocol exploits. Every rate-limited SY reports each mint and burn through `onMint` and `onBurn`. Only **`SY.redeem`** (SY burned for a token) is limited. Transfers, minting, redeeming PT and YT to SY, market swaps, adding liquidity, and any exit that ends in SY are never rate limited.
+
+A redemption larger than the room left reverts with `BurnLimitExceeded`. Large holders can get a burn quota: extra room for their own account. See [Rate Limiter](/pendle-v2/ProtocolMechanics/RateLimiter) in the user docs for the policy.
+
+The limiter is rolling out SY by SY. Use `isRateLimited(sy)` to check whether an SY is metered.
+
+## Core Concepts
+
+### Two Meters
+
+Each burn is charged to two meters, and must fit both:
+
+- **The SY's meter**, keyed by the SY address, in SY shares.
+- **The chain's aggregate meter**, keyed by `address(0)`, in 18-decimal USD. A burn's USD value is `amount × tokenPrice(sy) / 1e18`, read from `PendleTokenPriceRegistry`.
+
+Current sizes, which the owner can change: each SY about `max($1M, 10% × supply)` per hour, and \$25M per hour per chain. The source of truth is `getRateLimitData`.
+
+### RateLimitData and Decay
+
+```solidity
+struct RateLimitData {
+    int224 netBurn;          // > 0: burns using capacity; < 0: credit banked by mints
+    uint32 lastUpdated;
+    uint192 capacity;
+    uint32 burnDecayWindow;  // seconds for netBurn > 0 to decay by one full capacity
+    uint32 mintDecayWindow;  // seconds for mint credit to decay by one full capacity
+}
+```
+
+`netBurn` decays toward 0 at `capacity` per window, and never leaves `[-capacity, capacity]`:
+
+```
+available = capacity − netBurn(now)
+```
+
+Burns raise `netBurn`; mints lower it. Current windows: burns decay over 1 hour, mint credit over 6 hours.
+
+### Who Is Charged
+
+A burn is charged to the account that called `SY.redeem`:
+
+- **Direct callers** are charged as themselves, contracts included.
+- **The PendleRouter** is a built-in trusted redeemer: it reports its own caller through `burnAccount()`, so a user calling the Router is charged as themselves. A contract that calls the Router is charged as that contract, not as its end user.
+- **Other trusted redeemers** report the account through `IPTrustedRedeemer.burnAccount()`. See [Trusted Redeemers](#trusted-redeemers).
+
+### Burn Quotas
+
+`burnQuota(sy, account)` is extra room for one account, in SY shares. A burn spends the account's quota first, and only the rest is charged to the two meters. Holders can request one with [`requestBurnQuota`](#requestburnquota).
+
+## Functions
+
+### `availableBurn`
+
+The room left on one meter: SY shares for an SY, 18-decimal USD for `address(0)`.
+
+```solidity
+function availableBurn(address token) external view returns (uint256);
+```
+
+:::caution
+`availableBurn(sy)` covers the SY's own meter only. A burn must also fit `availableBurn(address(0))` for its USD value. The caller's `burnQuota` is additional room on top. For an SY that is not rate limited, the return value means nothing: check `isRateLimited` first.
+:::
+
+### `burnQuota`
+
+An account's unspent quota on an SY, in SY shares.
+
+```solidity
+function burnQuota(address token, address account) external view returns (uint256);
+```
+
+### `requestBurnQuota`
+
+On the **PendleRouter**. Requests a burn quota of `amount` SY shares on `token` for `msg.sender`. In the Pendle app, **Request a higher limit** can send a free signed message or this transaction (see [Exit Limit](/pendle-v2/AppGuide/ExitLimit)). Contracts must call it themselves. Requests are usually checked within minutes. If approved, the quota appears in `burnQuota(token, msg.sender)` and stays valid for a few hours.
+
+```solidity
+function requestBurnQuota(address token, uint256 amount, bytes calldata optData) external;
+```
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `token` | `address` | The SY to redeem |
+| `amount` | `uint256` | The SY shares to redeem |
+| `optData` | `bytes` | Reserved; pass `0x` |
+
+## Errors
+
+| Error | Selector | Condition |
+|---|---|---|
+| `BurnLimitExceeded(address token, address account, uint256 requested, uint256 available, bool isAggregate)` | `0xbf881cef` | After quota, the burn exceeds the room left. `isAggregate = false`: the SY's meter, amounts in shares. `isAggregate = true`: the chain's meter, amounts in 18-decimal USD. `account` is who was charged. |
+| `BurnAccountNotSet(address redeemer)` | `0x2ed58016` | A trusted redeemer returned `address(0)` from `burnAccount()` |
+
+## Events
+
+```solidity
+// PendleRateLimiter
+event RateLimitedSet(address indexed token, bool rateLimited);
+event CapacitySet(address indexed token, uint192 capacity);
+event DecayWindowSet(address indexed token, uint32 burnDecayWindow, uint32 mintDecayWindow);
+event NetBurnReset(address indexed token);
+event BurnQuotaSet(address indexed token, address indexed account, uint256 amount);
+event BurnQuotaUsed(address indexed token, address indexed account, uint256 used);
+event TrustedRedeemerSet(address indexed redeemer, bool trusted);
+
+// PendleRouter
+event RequestBurnQuota(address indexed caller, address indexed token, uint256 amount, bytes optData);
+```
+
+## Trusted Redeemers
+
+A contract that redeems SY for many users, such as a vault, is charged as itself. All of its users then share one account, and none of their quotas apply. A **trusted redeemer** fixes that: it implements `IPTrustedRedeemer.burnAccount()`, returning the user each redemption is for, and the rate limiter charges that user instead. Being trusted never bypasses the limit; it only changes whose quota a burn spends.
+
+To become a trusted redeemer, contact the Pendle team on the [developer channels](../Overview.md#stay-connected).
+
+## Integration Examples
+
+:::danger Example code only
+The snippets below are simplified for illustration and **are not audited**.
+**Do not** use them in production or with real funds. If you adapt any example,
+conduct a full review, add comprehensive tests, and obtain an independent **security audit**.
+:::
+
+### Max Redeemable Now
+
+```solidity
+function maxRedeemable(IPRateLimiter limiter, IPTokenPriceRegistry registry, address sy, address account)
+    external view returns (uint256)
+{
+    if (!limiter.isRateLimited(sy)) return type(uint256).max;
+    uint256 room = limiter.availableBurn(sy);
+    uint256 price = registry.tokenPrice(sy);
+    if (price != 0) {
+        uint256 chainRoom = limiter.availableBurn(address(0)) * 1e18 / price;
+        if (chainRoom < room) room = chainRoom;
+    }
+    return room + limiter.burnQuota(sy, account);
+}
+```
+
+### Decoding a Revert
+
+```typescript
+import { Interface } from "ethers";
+
+const limiter = new Interface([
+  "error BurnLimitExceeded(address token, address account, uint256 requested, uint256 available, bool isAggregate)",
+]);
+
+const err = limiter.parseError(revertData);
+if (err?.name === "BurnLimitExceeded") {
+  const { token, account, requested, available, isAggregate } = err.args;
+  // isAggregate: amounts are 18-decimal USD; otherwise SY shares
+}
+```
+
+## FAQ
+
+### Is exiting to SY rate limited?
+
+No. Only `SY.redeem` into a token burns SY. `redeemPyToSy`, `exitPostExpToSy` and the other `*ToSy` functions are never rate limited.
+
+### My contract calls the PendleRouter. Whose quota applies?
+
+Your contract's. The Router charges its direct caller. To charge your users instead, see [Trusted Redeemers](#trusted-redeemers).
+
+## Further Reading
+
+- [Rate Limiter](/pendle-v2/ProtocolMechanics/RateLimiter): the user-facing explanation
+- [Exit Limit](/pendle-v2/AppGuide/ExitLimit): requesting a higher limit in the app
+- [StandardizedYield](./StandardizedYield/StandardizedYield.md): `redeem`, which the limiter meters
+- [Troubleshooting](../Troubleshooting.md)
 
 ---
 
@@ -11476,7 +11934,11 @@ The main API for querying data and generating transaction calldata.
 
 Receives signed calldata from agents and broadcasts transactions on-chain. You never call smart contracts directly — the bot submits them on your behalf and charges gas fees from your gas balance.
 
-**Interactive docs:** [https://api-boros.pendle.finance/send-txs-bot/docs](https://api-boros.pendle.finance/send-txs-bot/docs)
+**Interactive docs:** the **Send-Txs** section of [https://api-boros.pendle.finance/apis/docs](https://api-boros.pendle.finance/apis/docs)
+
+:::caution Legacy Send Txs Bot mount deprecated
+`https://api-boros.pendle.finance/send-txs-bot/*` (also on `api.boros.finance`) is **deprecated** and will be shut off. Submit through `https://api-boros.pendle.finance/apis/v1/send-txs/*` instead — see the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
+:::
 
 
 ## Sensitive vs Non-Sensitive Actions
@@ -12038,34 +12500,30 @@ This guide provides recommendations and common patterns for integrating with the
 
 ## Transaction Submission
 
-### `direct-call` vs `bulk-direct-call`
+### Submission endpoints
 
-The Send Txs Bot provides two submission endpoints:
+The Send Txs Bot is served under `https://api-boros.pendle.finance/apis/v1/send-txs/`:
 
 | Endpoint | Use case |
 |----------|----------|
-| `POST /v2/agent/direct-call` | Submit a **single** calldata |
-| `POST /v2/agent/bulk-direct-call` | Submit **one or more** calldatas with sequential execution |
+| `POST /send-txs/bulk-calls` | Submit **one or more** calldatas with sequential execution. Send a single calldata as a one-item batch. |
+| `POST /send-txs/dedicated/bulk-calls` | Same, sent by a dedicated bot in a transaction of its own. **Whitelisted accounts only**; supports `simulate`. |
 
-:::info v2 vs v3 Send Txs Bot
-Both v2 and v3 expose `bulk-direct-call`, but they have **different request schemas**:
-- **v2** (`BulkAgentExecuteDto`) — no session required. Use this for **programmatic / API integrations**.
-- **v3** (`BulkAgentExecuteV2Dto`) — requires a mandatory `agentSession` field (HTTP-only cookie / CSRF token). Use this for **browser-based UIs** only.
-
-Unless you are building a browser UI with session management, always use **v2**.
+:::caution Legacy endpoints deprecated
+The legacy `/send-txs-bot/v2/agent/direct-call`, `/send-txs-bot/v2/agent/bulk-direct-call` and `/send-txs-bot/v2/agent/dedicated/bulk-direct-call` are **deprecated** and will be shut off. See the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
 :::
 
-**When to use `bulk-direct-call`:** Whenever you have more than one calldata to submit in a single batch — for example, the N calldatas returned by a bulk `POST /calldata/place-orders`, or a cancel-and-replace pair where you want them to execute in order. `bulk-direct-call` accepts an array of signed calldatas and executes them sequentially.
+**Batching:** submit every calldata of one action in the same request — for example, the N calldatas returned by a bulk `POST /calldata-builder/agent/place-orders`, or a cancel-and-replace pair where you want them to execute in order. The batch executes sequentially.
 
 :::caution Market entry on the new mount
-The new Open API at `https://api-boros.pendle.finance/apis/` does **not** auto-prepend an exit-market or enter-market calldata. If you need to enter a market before trading, call `POST /calldata-builder/agent/enter-markets` explicitly and include its calldata in the same `bulk-direct-call` batch (or submit it earlier).
+The new Open API at `https://api-boros.pendle.finance/apis/` does **not** auto-prepend an exit-market or enter-market calldata. If you need to enter a market before trading, call `POST /calldata-builder/agent/enter-markets` explicitly and include its calldata in the same `bulk-calls` batch (or submit it earlier).
 
 The legacy `autoExitMarket` parameter only applies to the deprecated mount at `https://api.boros.finance/open-api/v1/calldata/place-order` (singular). On the new plural endpoint, market entry/exit is your responsibility.
 :::
 
 ### `skipReceipt` Parameter
 
-Controls whether the Send Txs Bot waits for block confirmation:
+Controls whether `POST /send-txs/bulk-calls` waits for block confirmation:
 
 - `skipReceipt=false` (default): Waits for the transaction to be included in a block, then returns `status` and `error` fields. Higher latency but gives immediate confirmation.
 - `skipReceipt=true`: Returns the `txHash` immediately after broadcasting. Lower latency but you must track the transaction status yourself.
@@ -12114,7 +12572,7 @@ Simulations are free (no gas) and return the projected account state. The key si
 
 ## Market Maker Order Flow
 
-The calldata endpoints (e.g., `POST /calldata/place-orders`) return a list of calldatas. You sign each calldata with your agent key, then send them to `POST /send-txs-bot/v2/agent/bulk-direct-call`.
+The calldata endpoints (e.g., `POST /calldata/place-orders`) return a list of calldatas. You sign each calldata with your agent key, then send them to `POST /send-txs/bulk-calls` (or `/send-txs/dedicated/bulk-calls` if your account is whitelisted).
 
 When submitting, set the `requireSuccess` parameter to control atomicity:
 - **`requireSuccess=true`** — All calldatas are placed atomically (all succeed or all revert).
@@ -12126,14 +12584,14 @@ When submitting, set the `requireSuccess` parameter to control atomicity:
 ┌──────────────────────────────────────────────────────────────────────┐
 │  1. POST /calldata/place-orders          → calldatas[]              │
 │  2. Sign each calldata with agent key                               │
-│  3. POST /send-txs-bot/v2/agent/bulk-direct-call                   │
+│  3. POST /send-txs/bulk-calls                                       │
 │     with requireSuccess=true or false    → tx results               │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
 ### `requireSuccess` Parameter (Send Txs Bot)
 
-The `requireSuccess` parameter on `bulk-direct-call` controls whether the calldatas execute atomically:
+The `requireSuccess` parameter on `bulk-calls` controls whether the calldatas execute atomically:
 
 | Value | Behavior | Use case |
 |-------|----------|----------|
@@ -12150,7 +12608,7 @@ If you are a market maker placing multiple orders across different markets or at
 | Best Practice | Why |
 |---------------|-----|
 | Use bulk orders for multiple operations | Lower gas, atomic execution |
-| Use `bulk-direct-call` whenever you have ≥1 calldata to submit | Sequential ordered execution; supports `requireSuccess` atomicity |
+| Use `bulk-calls` whenever you have ≥1 calldata to submit | Sequential ordered execution; supports `requireSuccess` atomicity |
 | Use `requireSuccess=false` for independent orders | Lets each order succeed/fail independently (market making) |
 | Call `enter-markets` explicitly before trading a new market | New Open API mount does not auto-enter; place calls revert otherwise |
 | Exit unused/expired markets via `exit-markets` (max 10 per account) | Reduce gas overhead, free up slots |
@@ -13536,9 +13994,9 @@ Boros is deployed on **Arbitrum**. All on-chain transactions (deposits, withdraw
 
 ### How do I place an order?
 
-1. Generate calldata: `POST /open-api/v1/calldata/place-orders`
+1. Generate calldata: `POST /apis/v1/calldata-builder/agent/place-orders`
 2. Sign the calldata with your agent key
-3. Submit: `POST /send-txs-bot/v3/agent/bulk-direct-call`
+3. Submit: `POST /apis/v1/send-txs/bulk-calls`
 
 See the [API integration workflow](./Backend/4.%20api.mdx#2-placing-a-trade-agent-flow) for the complete flow.
 
@@ -13589,10 +14047,7 @@ No. Order IDs are unique **per market**, not globally. The combination of **(Mar
 
 ### What is `direct-call` vs `bulk-direct-call`?
 
-- **`direct-call`**: Submits a single calldata. Use when the calldata API returns exactly one entry.
-- **`bulk-direct-call`**: Submits one or more calldatas with guaranteed sequential execution (based on nonce). **You must use this** when the calldata API returns multiple entries (e.g., `[exit-market, place-order]` when `autoExitMarket=true`).
-
-If you use `direct-call` with only the first element of a multi-calldata response, only the first operation executes (e.g., only the exit-market happens, and your order is never placed).
+Both are legacy `/send-txs-bot/*` endpoints and are **deprecated**. Use `POST /apis/v1/send-txs/bulk-calls`: it takes one or more calldatas and executes them sequentially (based on nonce). When the calldata API returns multiple entries, submit **all** of them in one request — sending only the first executes only the first operation.
 
 ### What does `autoExitMarket` do?
 

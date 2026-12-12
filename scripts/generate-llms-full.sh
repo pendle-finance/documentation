@@ -30,8 +30,11 @@ V2_FILES=(
   "$PENDLE_DOCS_DIR/ProtocolMechanics/LiquidityEngines/AMM.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/LiquidityEngines/OrderBook.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/Fees.md"
+  "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/sPENDLE.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/DynamicIncentives.md"
+  "$PENDLE_DOCS_DIR/ProtocolMechanics/Mechanisms/BuyerRewards.md"
   "$PENDLE_DOCS_DIR/ProtocolMechanics/DiscreteYield.md"
+  "$PENDLE_DOCS_DIR/ProtocolMechanics/RateLimiter.md"
   # API integration
   "$DEV_DOCS_DIR/Backend/ApiOverview.mdx"
   "$DEV_DOCS_DIR/Backend/HostedSdk.mdx"
@@ -47,6 +50,7 @@ V2_FILES=(
   # Smart contracts
   "$DEV_DOCS_DIR/Contracts/YieldTokenization/YieldTokenization.md"
   "$DEV_DOCS_DIR/Contracts/StandardizedYield/StandardizedYield.md"
+  "$DEV_DOCS_DIR/Contracts/RateLimiter.md"
   "$DEV_DOCS_DIR/Contracts/PendleMarket/PendleMarket.md"
   "$DEV_DOCS_DIR/Contracts/PendleRouter/PendleRouterOverview.md"
   "$DEV_DOCS_DIR/Contracts/PendleRouter/ContractIntegrationGuide.md"
