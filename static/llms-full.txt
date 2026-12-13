@@ -980,24 +980,38 @@ A PT campaign pays `W` = 3,000 USDC a week for 5 weeks, so the protocol deposits
 
 ## Auto-extend
 
-A protocol can create a campaign with **auto-extend** on. The campaign then keeps running after its picked end date, one week at a time, while its deposit lasts.
+A protocol can create a campaign with **auto-extend** on. The campaign then runs past its picked end date, one week at a time, while its deposit lasts.
 
-- **Start.** The protocol picks a start and an end date, as for a fixed campaign. The end date sets the minimum deposit.
-- **Extension.** In the last day before the end date, Pendle adds one more week. The new week never passes the market's maturity.
-- **Weekly budget.** Each week pays up to `W`. When less than `W` is left, the week pays what is left, and the cap shrinks to match. A week opens only when funds are left for it.
-- **No rollover.** An auto-extend campaign has no pot and no cap ceiling. Budget that a week does not spend stays in the deposit and pays for later weeks.
-- **End date in the app.** The app shows the end date that the deposit covers. A week that has no funds yet does not show.
-- **The campaign stops** at the market's maturity, when the deposit runs out, or when the protocol turns auto-extend off.
+**Picked weeks.** The protocol picks a start and an end date, as for a fixed campaign. The picked weeks set the minimum deposit.
 
-**Turn off and on.** The protocol turns auto-extend off or on from its campaign page in the Pendle Portal. When it is off, the campaign runs to its current end date, and no week is added. The switch locks 1 hour before the end date. Pendle refuses a turn-on when the campaign already ends at maturity, when no funds are left for a week, or when another campaign overlaps the next week.
+**Extension.** In the last day before the end date, Pendle moves the end date one week later, but never past the market's maturity. Pendle adds a week only when some deposit is left. It adds no week when another Buyer Reward campaign on the same side overlaps it, or when the market has a [DIC](./DynamicIncentives) campaign.
+
+**Weekly budget.** An auto-extend week pays up to `W`. When the deposit left is below `W`, the week pays only the deposit left, and its cap uses that budget in place of `W`:
+
+```Math
+cap of a week = budget × P_reward / ( a × 7/365 )
+```
+
+**No rollover.** An auto-extend campaign has no pot and no cap ceiling. Budget that a week does not spend stays in the deposit and pays for later weeks.
+
+**End.** The campaign ends at the market's maturity, when the deposit runs out, or when the protocol turns auto-extend off. The app shows only the end date that the deposit covers.
+
+**Turn off and on.** The protocol turns auto-extend off or on from its campaign page in the Pendle Portal. When it is off, the campaign runs to its current end date. The switch locks 1 hour before the end date. Pendle refuses a turn-on in three cases:
+
+- The campaign already ends at the market's maturity.
+- No deposit is left for another week.
+- Another Buyer Reward campaign on the same side overlaps the next week.
 
 ### Auto-extend example
 
-A YT campaign pays `W` = 10,000 USDC a week. The protocol picks 2 weeks and deposits 25,000 USDC.
+Take the PT campaign of the [example](#example) above, with auto-extend on. The protocol picks 2 weeks and deposits 7,500 USDC. The market matures in 10 weeks, and 1M in-cap PT still earns 600 USDC a week.
 
-- **Weeks 1–2.** Week 1 pays 7,000 and week 2 pays 10,000. 8,000 is left.
-- **Week 3.** In the last day of week 2, Pendle adds week 3. It pays up to 8,000, the funds left.
-- **After week 3.** Week 3 pays all 8,000, so no funds are left. Week 4 gets no funds and never opens, so the campaign ends after week 3.
+- **Week 1: under the cap.** 3.5M PT is in cap, so the week pays 2,100 USDC.
+- **Week 2: the cap fills.** 5M PT is in cap, so the week pays the full 3,000 USDC. In the last day of week 2, Pendle adds week 3.
+- **Week 3: a smaller cap.** Only 2,400 USDC of the deposit is left, so the cap is \$4M. 4M PT earns, and the week pays 2,400 USDC.
+- **After week 3: the deposit runs out.** Week 4 gets no budget and never opens, so the campaign ends after week 3.
+
+The three weeks pay 2,100 + 3,000 + 2,400 = 7,500 USDC: the full deposit.
 
 ## How Rewards Are Paid
 
@@ -1017,7 +1031,7 @@ The app shows the APR of in-cap units. Units past the cap earn nothing until the
 ## For Protocols
 
 - **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete. With [auto-extend](#auto-extend), this is the minimum: a protocol can deposit more, up to `W` × the weeks to maturity.
-- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the last week is paid. With auto-extend, the last week is the one after which Pendle adds no more weeks.
+- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the last week is paid. With auto-extend, the last week is the week before the campaign [ends](#auto-extend).
 - **One campaign per side.** A market runs at most one PT campaign and one YT campaign at a time.
 - **No overlap with DIC.** A market with a [DIC](./DynamicIncentives) campaign, also a draft or a paused one, cannot get a new Buyer Reward campaign until the DIC campaign ends.
 - **End date.** The campaign ends at or before the market's maturity.
