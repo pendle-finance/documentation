@@ -2,7 +2,7 @@
 
 > This file contains all Pendle V2 and Boros documentation concatenated for AI consumption.
 > Sources: https://docs.pendle.finance/pendle-v2 | https://docs.pendle.finance/pendle-v2-dev | https://docs.pendle.finance/boros-docs | https://docs.pendle.finance/boros-dev
-> Generated: 2026-12-07
+> Generated: 2026-12-13
 
 ---
 
@@ -11796,8 +11796,8 @@ Receives signed calldata from agents and broadcasts transactions on-chain. You n
 
 **Interactive docs:** the **Send-Txs** section of [https://api-boros.pendle.finance/apis/docs](https://api-boros.pendle.finance/apis/docs)
 
-:::caution Legacy Send Txs Bot mount deprecated
-`https://api-boros.pendle.finance/send-txs-bot/*` (also on `api.boros.finance`) is **deprecated** and will be shut off. Submit through `https://api-boros.pendle.finance/apis/v1/send-txs/*` instead — see the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
+:::caution Legacy Send Txs Bot mount retired
+`https://api-boros.pendle.finance/send-txs-bot/*` (also on `api.boros.finance`) is **retired**. Submit through `https://api-boros.pendle.finance/apis/v1/send-txs/*` instead — see the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
 :::
 
 
@@ -12369,8 +12369,8 @@ The Send Txs Bot is served under `https://api-boros.pendle.finance/apis/v1/send-
 | `POST /send-txs/bulk-calls` | Submit **one or more** calldatas with sequential execution. Send a single calldata as a one-item batch. |
 | `POST /send-txs/dedicated/bulk-calls` | Same, sent by a dedicated bot in a transaction of its own. **Whitelisted accounts only**; supports `simulate`. |
 
-:::caution Legacy endpoints deprecated
-The legacy `/send-txs-bot/v2/agent/direct-call`, `/send-txs-bot/v2/agent/bulk-direct-call` and `/send-txs-bot/v2/agent/dedicated/bulk-direct-call` are **deprecated** and will be shut off. See the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
+:::caution Legacy endpoints retired
+The legacy `/send-txs-bot/v2/agent/direct-call`, `/send-txs-bot/v2/agent/bulk-direct-call` and `/send-txs-bot/v2/agent/dedicated/bulk-direct-call` are **retired**. See the [API migration guide](./12.%20api-migration.mdx#send-txs-bot--apisv1send-txs).
 :::
 
 **Batching:** submit every calldata of one action in the same request — for example, the N calldatas returned by a bulk `POST /calldata-builder/agent/place-orders`, or a cancel-and-replace pair where you want them to execute in order. The batch executes sequentially.
@@ -13907,7 +13907,7 @@ No. Order IDs are unique **per market**, not globally. The combination of **(Mar
 
 ### What is `direct-call` vs `bulk-direct-call`?
 
-Both are legacy `/send-txs-bot/*` endpoints and are **deprecated**. Use `POST /apis/v1/send-txs/bulk-calls`: it takes one or more calldatas and executes them sequentially (based on nonce). When the calldata API returns multiple entries, submit **all** of them in one request — sending only the first executes only the first operation.
+Both are legacy `/send-txs-bot/*` endpoints and are **retired**. Use `POST /apis/v1/send-txs/bulk-calls`: it takes one or more calldatas and executes them sequentially (based on nonce). When the calldata API returns multiple entries, submit **all** of them in one request — sending only the first executes only the first operation.
 
 ### What does `autoExitMarket` do?
 
