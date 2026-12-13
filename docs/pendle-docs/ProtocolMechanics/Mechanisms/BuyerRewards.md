@@ -44,7 +44,7 @@ The protocol can set `C₀` instead of `W`, and Pendle then works out `W` at the
 
 **Queue.** The [eligible units](#what-counts-as-a-buy) of all wallets sit in one queue as **lots**, in buy order. The cap fills from the front: those units earn, the rest wait and earn nothing. New units join at the back. Removed units leave the wallet's oldest lots first, so a partial sell gives up its best place.
 
-**Rollover.** Budget that a week does not spend goes into a **pot**, which raises the cap of the weeks left, up to the **cap ceiling** `m × W` (default `m` = 3):
+**Rollover.** In a fixed campaign, budget that a week does not spend goes into a **pot**. The pot raises the cap of the weeks left, up to the **cap ceiling** `m × W` (default `m` = 3):
 
 ```Math
 cap of a week = W + pot ÷ weeks left          (in the reward token)
@@ -68,7 +68,7 @@ A protocol can create a campaign with **auto-extend** on. The campaign then runs
 
 **Picked weeks.** The protocol picks a start and an end date, as for a fixed campaign. The picked weeks set the minimum deposit.
 
-**Extension.** In the last day before the end date, Pendle moves the end date one week later, but never past the market's maturity. Pendle adds a week only when some deposit is left. It adds no week when another Buyer Reward campaign on the same side overlaps it, or when the market has a [DIC](./DynamicIncentives) campaign.
+**Extension.** In the last day before the end date, Pendle moves the end date one week later. If maturity comes first, the end date moves to maturity. Pendle adds a week only when some deposit is left. It adds no week when another Buyer Reward campaign on the same side overlaps it, or when the market has a [DIC](./DynamicIncentives) campaign.
 
 **Weekly budget.** An auto-extend week pays up to `W`. When the deposit left is below `W`, the week pays only the deposit left, and its cap uses that budget in place of `W`:
 
@@ -80,7 +80,7 @@ cap of a week = budget × P_reward / ( a × 7/365 )
 
 **End.** The campaign ends at the market's maturity, when the deposit runs out, or when the protocol turns auto-extend off. The app shows only the end date that the deposit covers.
 
-**Turn off and on.** The protocol turns auto-extend off or on from its campaign page in the Pendle Portal. When it is off, the campaign runs to its current end date. The switch locks 1 hour before the end date. Pendle refuses a turn-on in three cases:
+**Turn off and on.** The protocol turns auto-extend off or on from its campaign page in the Pendle Portal. When it is off, the campaign runs to its current end date. A turn-off after Pendle adds a week keeps that week. The switch works once the deposit is complete, and locks 1 hour before the current end date. Pendle refuses a turn-on in three cases:
 
 - The campaign already ends at the market's maturity.
 - No deposit is left for another week.
@@ -114,8 +114,8 @@ The app shows the APR of in-cap units. Units past the cap earn nothing until the
 
 ## For Protocols
 
-- **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete. With [auto-extend](#auto-extend), this is the minimum: a protocol can deposit more, up to `W` × the weeks to maturity.
-- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the last week is paid. With auto-extend, the last week is the week before the campaign [ends](#auto-extend).
+- **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete. With [auto-extend](#auto-extend), this is the minimum: the protocol can set a larger total at creation, up to `W` × the weeks to maturity.
+- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the campaign ends and its last week is paid.
 - **One campaign per side.** A market runs at most one PT campaign and one YT campaign at a time.
 - **No overlap with DIC.** A market with a [DIC](./DynamicIncentives) campaign, also a draft or a paused one, cannot get a new Buyer Reward campaign until the DIC campaign ends.
 - **End date.** The campaign ends at or before the market's maturity.
