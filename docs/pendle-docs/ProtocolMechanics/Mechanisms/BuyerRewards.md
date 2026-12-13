@@ -14,7 +14,7 @@ One campaign covers one side: PT or YT. A market can run one PT campaign and one
 2. Wallets buy PT or YT. Each buy joins a queue, in buy order.
 3. Each week, the budget and the APR set a cap. The oldest buys fill the cap first.
 4. Units in cap earn the reward APR. Units past the cap wait and earn nothing.
-5. Budget that a week does not spend raises the cap of later weeks.
+5. Budget that a week does not spend raises the cap of later weeks. In an [auto-extend](#auto-extend) campaign, it pays for more weeks.
 6. Buyers claim their rewards after each week ends.
 
 ## What Counts as a Buy
@@ -62,6 +62,27 @@ A PT campaign pays `W` = 3,000 USDC a week for 5 weeks, so the protocol deposits
 
 ![Rollover raises the cap](/pendle-docs/imgs/ProtocolMechanics/buyer_rewards_rollover.svg "Unused budget raises the cap of later weeks")
 
+## Auto-extend
+
+A protocol can create a campaign with **auto-extend** on. The campaign then keeps running after its picked end date, one week at a time, while its deposit lasts.
+
+- **Start.** The protocol picks a start and an end date, as for a fixed campaign. The end date sets the minimum deposit.
+- **Extension.** In the last day before the end date, Pendle adds one more week. The new week never passes the market's maturity.
+- **Weekly budget.** Each week pays up to `W`. When less than `W` is left, the week pays what is left, and the cap shrinks to match. A week opens only when funds are left for it.
+- **No rollover.** An auto-extend campaign has no pot and no cap ceiling. Budget that a week does not spend stays in the deposit and pays for later weeks.
+- **End date in the app.** The app shows the end date that the deposit covers. A week that has no funds yet does not show.
+- **The campaign stops** at the market's maturity, when the deposit runs out, or when the protocol turns auto-extend off.
+
+**Turn off and on.** The protocol turns auto-extend off or on from its campaign page in the Pendle Portal. When it is off, the campaign runs to its current end date, and no week is added. The switch locks 1 hour before the end date. Pendle refuses a turn-on when the campaign already ends at maturity, when no funds are left for a week, or when another campaign overlaps the next week.
+
+### Auto-extend example
+
+A YT campaign pays `W` = 10,000 USDC a week. The protocol picks 2 weeks and deposits 25,000 USDC.
+
+- **Weeks 1–2.** Week 1 pays 7,000 and week 2 pays 10,000. 8,000 is left.
+- **Week 3.** In the last day of week 2, Pendle adds week 3. It pays up to 8,000, the funds left.
+- **After week 3.** Week 3 pays all 8,000, so no funds are left. Week 4 gets no funds and never opens, so the campaign ends after week 3.
+
 ## How Rewards Are Paid
 
 The campaign pays once a week, in the reward token. After each week ends, its rewards go into Pendle's standard Merkle distribution.
@@ -79,8 +100,8 @@ The app shows the APR of in-cap units. Units past the cap earn nothing until the
 
 ## For Protocols
 
-- **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete.
-- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the last week is paid.
+- **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete. With [auto-extend](#auto-extend), this is the minimum: a protocol can deposit more, up to `W` × the weeks to maturity.
+- **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the last week is paid. With auto-extend, the last week is the one after which Pendle adds no more weeks.
 - **One campaign per side.** A market runs at most one PT campaign and one YT campaign at a time.
 - **No overlap with DIC.** A market with a [DIC](./DynamicIncentives) campaign, also a draft or a paused one, cannot get a new Buyer Reward campaign until the DIC campaign ends.
 - **End date.** The campaign ends at or before the market's maturity.
@@ -94,4 +115,5 @@ The app shows the APR of in-cap units. Units past the cap earn nothing until the
 | **Reward APR (`a`)** | The APR on the notional value of in-cap units. |
 | **Weekly budget (`W`)** | What one week can pay, in the reward token. |
 | **Base cap (`C₀`)** | The USD value of buys that `W` pays at APR `a` for one week. |
-| **Cap ceiling (`m`)** | The cap never passes `m × W`. Default 3. |
+| **Cap ceiling (`m`)** | The cap never passes `m × W`. Default 3. Not used with auto-extend. |
+| **Auto-extend** | On or off. When on, the campaign adds one week at a time after its end date, while the deposit lasts. |
