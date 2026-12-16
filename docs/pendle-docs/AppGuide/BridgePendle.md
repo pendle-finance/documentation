@@ -38,6 +38,14 @@ Use these steps for Arbitrum, Optimism, Base, Mantle, Sonic and BNB Chain.
 3. Select PENDLE. If the bridge does not list PENDLE, paste the PENDLE address of the source chain from the table above.
 4. Enter the amount, approve PENDLE, and confirm the transaction.
 
+:::info BNB Chain on Portal Bridge
+Portal Bridge does not list PENDLE on BNB Chain. You must paste the PENDLE address of BNB Chain into the token field:
+
+`0xb3Ed0A426155B79B898849803E3B36552f7ED507`
+
+If Portal Bridge also does not list PENDLE on Ethereum, paste `0x808507121B80c02388fAd14726482e061B8da827`.
+:::
+
 Withdrawals from Arbitrum, Optimism and Base to Ethereum through the canonical bridge can take approximately 7 days. Other canonical bridges also have a delay. The bridge page shows the expected time before you confirm.
 
 ## Bridging with LayerZero OFT
