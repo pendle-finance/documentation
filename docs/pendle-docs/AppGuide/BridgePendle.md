@@ -19,7 +19,7 @@ A bridge accepts only the PENDLE token that it issued. Always check the PENDLE a
 | Base | `0xA99F6e6785Da0F5d6fB42495Fe424BCE029Eeb3E` | Canonical | [Superbridge](https://superbridge.app/base) |
 | Mantle | `0xd27B18915e7acc8FD6Ac75DB6766a80f8D2f5729` | Canonical | [Mantle Bridge](https://app.mantle.xyz/bridge) |
 | Sonic | `0xf1eF7d2D4C0c881cd634481e0586ed5d2871A74B` | Canonical | [Sonic Gateway](https://gateway.soniclabs.com/ethereum/sonic/ftm-s) |
-| BNB Chain | `0xb3Ed0A426155B79B898849803E3B36552f7ED507` | Wormhole | [Portal Bridge](https://portalbridge.com) |
+| BNB Chain | `0xb3Ed0A426155B79B898849803E3B36552f7ED507` | Wormhole | [Portal Bridge](https://portalbridge.com/?sourceChain=Ethereum&targetChain=Bsc) |
 | HyperEVM | `0xD6Eb81136884713E843936843E286FD2a85A205A` | LayerZero OFT | [Stargate](https://stargate.finance/bridge?srcChain=ethereum&srcToken=0x808507121B80c02388fAd14726482e061B8da827&dstChain=hyperliquid&dstToken=0xD6Eb81136884713E843936843E286FD2a85A205A) |
 | Berachain | `0xFf9c599D51C407A45D631c6e89cB047Efb88AeF6` | LayerZero OFT | [Berachain Bridge](https://bridge.berachain.com/bridge/token) |
 | Plasma | `0x17bac5f906c9a0282ac06a59958d85796c831f24` | LayerZero OFT | [Stargate](https://stargate.finance/bridge?srcChain=ethereum&srcToken=0x808507121B80c02388fAd14726482e061B8da827&dstChain=plasma&dstToken=0x17bac5f906c9a0282ac06a59958d85796c831f24) |
@@ -39,7 +39,7 @@ Use these steps for Arbitrum, Optimism, Base, Mantle, Sonic and BNB Chain.
 4. Enter the amount, approve PENDLE, and confirm the transaction.
 
 :::info BNB Chain on Portal Bridge
-Portal Bridge does not list PENDLE on BNB Chain. You must paste the PENDLE address of BNB Chain into the token field:
+The Portal Bridge link above opens with Ethereum and BNB Chain selected. Portal Bridge does not list PENDLE on BNB Chain, and a link cannot select it. You must paste the PENDLE address of BNB Chain into the token field:
 
 `0xb3Ed0A426155B79B898849803E3B36552f7ED507`
 
