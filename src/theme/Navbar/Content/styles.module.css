@@ -67,12 +67,11 @@
     align-items: center;
   }
 
-  .mobileSearchExpanded [class*='searchBar'],
-  .mobileSearchExpanded .navbar__search {
+  .mobileSearchExpanded .navbar__search,
+  .mobileSearchExpanded .navbar__search > span {
     width: 100% !important;
   }
 
-  .mobileSearchExpanded [class*='searchBar'] input,
   .mobileSearchExpanded .navbar__search input {
     width: 100% !important;
     min-width: 0 !important;

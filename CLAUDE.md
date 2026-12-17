@@ -21,3 +21,9 @@ For tasks that are heavy or unrelated to the main context (e.g. deep code explor
 ## Plans
 
 For any multi-step plan or audit output, write it to a file inside `local-plans/` (which is gitignored via the `local-*` pattern in `.gitignore`). Refer back to that file throughout implementation — check off items as they are completed. Never keep a plan only in the conversation context.
+
+## CSS selectors
+
+Never target elements with class-substring selectors (`[class*='mark']`, `[class*='searchBar']`): they match unrelated classes such as `.markdown`. Style third-party components through their CSS variables (`--search-local-*`, `--ifm-*`) or stable global classes (`.navbar__search`, `.theme-code-block`); when a page has neither, add a class with `HtmlClassNameProvider` as `src/theme/SearchPage` does.
+
+Sidebar icon names go in `data-icon`, never in element text, because the search index and other text extraction read element text.
