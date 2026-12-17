@@ -520,15 +520,12 @@ li code:hover {
 
 /* Search — match language selector shape */
 .navbar__search,
-.navbar__search-input,
-[class*='searchBox'],
-[class*='search-bar'] {
+.navbar__search-input {
   border-radius: 8px !important;
 }
 
-.navbar__search input,
-input[class*='searchQueryInput'],
-input[class*='search-input'] {
+.navbar__search-input,
+.search-page input[type='search'] {
   background: rgba(255, 255, 255, 0.06) !important;
   border: 1px solid rgba(55, 75, 109, 0.8) !important;
   border-radius: 8px !important;
@@ -541,14 +538,14 @@ input[class*='search-input'] {
   min-width: 160px !important;
 }
 
-.navbar__search input:hover,
-input[class*='searchQueryInput']:hover {
+.navbar__search-input:hover,
+.search-page input[type='search']:hover {
   background: rgba(255, 255, 255, 0.09) !important;
   border-color: rgba(var(--navbar-accent-rgb), 0.5) !important;
 }
 
-.navbar__search input:focus,
-input[class*='searchQueryInput']:focus {
+.navbar__search-input:focus,
+.search-page input[type='search']:focus {
   background: rgba(255, 255, 255, 0.1) !important;
   border-color: var(--navbar-accent) !important;
   box-shadow: 0 0 0 3px rgba(var(--navbar-accent-rgb), 0.15) !important;
@@ -556,8 +553,7 @@ input[class*='searchQueryInput']:focus {
 }
 
 /* Keyboard shortcut badge */
-.navbar__search kbd,
-[class*='searchBar'] kbd {
+.navbar__search kbd {
   background: transparent !important;
   border: 1px solid rgba(55, 75, 109, 0.4) !important;
   border-radius: 5px !important;
@@ -571,45 +567,22 @@ input[class*='searchQueryInput']:focus {
    Local Search — modal (search results)
    ============================================ */
 
-/* Pendle v2 site: teal accent */
-[data-site='pendle'] [class*='searchResultItem']:hover,
-[data-site='pendle'] [class*='searchResultItem'][aria-selected='true'] {
+:root {
+  --search-local-highlight-color: var(--navbar-accent);
   --search-local-hit-active-color: #0A0F1A;
-  background: rgba(27, 227, 194, 0.12) !important;
 }
 
-[data-site='pendle'] [class*='mark'],
-[data-site='pendle'] mark {
-  color: #1BE3C2 !important;
-  background: transparent !important;
-}
-
-[data-site='pendle'] input[class*='searchQueryInput']:focus {
-  border-color: #1BE3C2 !important;
-  box-shadow: 0 0 0 3px rgba(27, 227, 194, 0.15) !important;
-}
-
-/* Boros site: info blue/purple accent */
-[data-site='boros'] [class*='searchResultItem']:hover,
-[data-site='boros'] [class*='searchResultItem'][aria-selected='true'] {
-  --search-local-hit-active-color: #0A0F1A;
-  background: rgba(96, 121, 255, 0.12) !important;
-}
-
-[data-site='boros'] [class*='mark'],
-[data-site='boros'] mark {
-  color: #6079FF !important;
-  background: transparent !important;
-}
-
-[data-site='boros'] input[class*='searchQueryInput']:focus {
-  border-color: #6079FF !important;
-  box-shadow: 0 0 0 3px rgba(96, 121, 255, 0.15) !important;
-}
-
-/* Shared modal chrome */
-[class*='searchResultItem'] {
+.search-page article {
   border-radius: 6px !important;
+}
+
+.search-page article:hover {
+  background: rgba(var(--navbar-accent-rgb), 0.12) !important;
+}
+
+.search-page mark {
+  color: var(--navbar-accent);
+  background: transparent;
 }
 
 .DocSearch-Hit a {
@@ -1316,6 +1289,10 @@ table tbody tr:last-child td {
    Sidebar Material Symbols icons
    ============================================ */
 
+.sidebar-icon::before {
+  content: attr(data-icon);
+}
+
 .sidebar-icon {
   font-family: 'Material Symbols Outlined';
   font-size: 18px;
@@ -1383,7 +1360,6 @@ table tbody tr:last-child td {
   --section-accent-secondary: #1BE3C2;
   --section-accent-muted: linear-gradient(90deg, rgba(27, 227, 194, 0.20) 0%, transparent 100%);
   --section-accent-border: rgba(27, 227, 194, 0.25);
-  --search-local-hit-active-color: #0A0F1A;
 }
 
 /* Active sidebar link */
@@ -1904,7 +1880,7 @@ html body .menu__caret {
 @media (max-width: 996px) {
   /* Code blocks scroll horizontally */
   .markdown pre,
-  [class*='codeBlockContainer'] {
+  .theme-code-block {
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
   }

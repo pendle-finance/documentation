@@ -43,9 +43,7 @@ export default function DocSidebarItemLink({
         })}
         {...props}>
         {icon && (
-          <span className="sidebar-icon material-symbols-outlined" aria-hidden="true">
-            {icon}
-          </span>
+          <span className="sidebar-icon material-symbols-outlined" aria-hidden="true" data-icon={icon} />
         )}
         {label}
         {!isInternalLink && <IconExternalLink />}

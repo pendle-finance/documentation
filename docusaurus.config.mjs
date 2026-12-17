@@ -87,7 +87,7 @@ const config = {
         docsRouteBasePath: ['pendle-v2', 'pendle-v2-dev', 'pendle-academy', 'boros-docs', 'boros-dev', 'boros-academy'],
         docsDir: ['docs/pendle-docs', 'docs/pendle-dev-docs', 'docs/pendle-academy', 'docs/boros-docs', 'docs/boros-dev-docs', 'docs/boros-academy'],
         language: ['en', 'zh'],
-        highlightSearchTermsOnTargetPage: true,
+        highlightSearchTermsOnTargetPage: false,
         explicitSearchResultPath: true,
         searchResultLimits: 8,
       },
