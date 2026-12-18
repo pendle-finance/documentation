@@ -207,7 +207,7 @@ The max-APR cap is **200%** on this side against the long book's 100%, because s
 
 ## Co-Incentives
 
-Protocols provide additional rewards to Pendle users through **External Incentive Campaigns**, created in the Pendle Portal: the [protocol incentives](./ProtocolIncentives) on a market's PT, YT or LP. The protocol's own deposited tokens are distributed to that market's earners, exactly as before. On top of that, Pendle **matches** a portion of the campaign's value in PENDLE:
+Protocols provide additional rewards to Pendle users through **External Incentive Campaigns**, created in the Pendle Portal: the [Campaign Boosts](./CampaignBoost) on a market's PT, YT or LP. The protocol's own deposited tokens are distributed to that market's earners, exactly as before. On top of that, Pendle **matches** a portion of the campaign's value in PENDLE:
 
 - **22%** when the contributed token is PENDLE
 - **15%** for external incentives provided as other tokens

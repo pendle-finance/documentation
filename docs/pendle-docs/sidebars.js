@@ -36,7 +36,7 @@ module.exports = {
             { type: "doc", id: "ProtocolMechanics/Mechanisms/Tokenomics", label: "Tokenomics" },
             { type: "doc", id: "ProtocolMechanics/Mechanisms/sPENDLE", label: "sPENDLE" },
             { type: "doc", id: "ProtocolMechanics/Mechanisms/Incentives", label: "Incentives" },
-            { type: "doc", id: "ProtocolMechanics/Mechanisms/ProtocolIncentives", label: "Protocol Incentives" },
+            { type: "doc", id: "ProtocolMechanics/Mechanisms/CampaignBoost", label: "Campaign Boost" },
             { type: "doc", id: "ProtocolMechanics/Mechanisms/Fees", label: "Fees" }
           ],
         },
