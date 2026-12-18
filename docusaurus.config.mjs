@@ -182,6 +182,13 @@ const config = {
         // old /boros-docs/crossex-terminal/* URLs working. createRedirects is
         // used (rather than a static list) so the /cn/ locale is covered too.
         createRedirects(existingPath) {
+          // "Buyer Rewards" became "Protocol Incentives" (PT / YT / LP, any rate mode), and the
+          // Dynamic Incentives page was retired when DIC stopped taking new campaigns.
+          if (existingPath.endsWith('/pendle-v2/ProtocolMechanics/Mechanisms/ProtocolIncentives')) {
+            return ['BuyerRewards', 'DynamicIncentives'].map((page) =>
+              existingPath.replace(/ProtocolIncentives$/, page),
+            );
+          }
           // "Funding Rate Settlement" was renamed to "Rate Settlement" when
           // Boros expanded beyond single funding rates (Spread Markets).
           if (existingPath.endsWith('/boros-docs/about-boros/rate-settlement')) {

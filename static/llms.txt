@@ -23,8 +23,7 @@
 - [AMM](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/LiquidityEngines/AMM): Pendle's custom AMM for yield trading
 - [Fees](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/Fees): Protocol fee structure
 - [sPENDLE](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/sPENDLE): Staking, rewards, PPP voting, and unstaking (14-day cooldown, then claim)
-- [Dynamic Incentives](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/DynamicIncentives): Dynamic Incentive Controller — TVL-driven YT/PT reward curves for protocol-funded market campaigns
-- [Buyer Rewards](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/BuyerRewards): Protocol-funded extra APR for PT or YT buyers, up to a weekly cap, filled in buy order
+- [Protocol Incentives](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/Mechanisms/ProtocolIncentives): Protocol-funded extra APR on a market's PT, YT or LP (Campaign Boost): buyers only or all holders, Variable, Capped or Fixed rate
 - [Rate Limiter](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/RateLimiter): Protocol-wide hourly cap on exits into tokens, per asset and per chain; what counts, large exits and higher limits, FAQ
 - [Discrete Yield](https://docs.pendle.finance/pendle-v2/ProtocolMechanics/DiscreteYield): Markets whose underlying pays yield in scheduled lump sums — time-weighted accrual, payout-block cap, and undistributed yield
 

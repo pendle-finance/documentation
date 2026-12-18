@@ -2,7 +2,7 @@
 
 > This file contains all Pendle V2 and Boros documentation concatenated for AI consumption.
 > Sources: https://docs.pendle.finance/pendle-v2 | https://docs.pendle.finance/pendle-v2-dev | https://docs.pendle.finance/boros-docs | https://docs.pendle.finance/boros-dev
-> Generated: 2026-12-13
+> Generated: 2026-12-18
 
 ---
 
@@ -773,184 +773,72 @@ Once all users are fully unlocked, sPENDLE will be the sole governance and reven
 ---
 
 
-# Dynamic Incentives
+# Protocol Incentives
 
-The **Dynamic Incentive Controller (DIC)** lets a protocol fund a rewards campaign on a single Pendle market whose reward rate **responds automatically to the market's liquidity (TVL)**. Instead of paying a flat APR regardless of pool size, a DIC campaign pays along two pre-agreed curves: one that *grows* the incentive as liquidity arrives, and one that *bootstraps* the earliest liquidity and then steps out of the way.
+A protocol can fund extra rewards on one Pendle market, paid in one **reward token** that it deposits. The Pendle app and the Pendle Portal show such a campaign as a **Campaign Boost**. Pendle also [matches](./Incentives#co-incentives) every campaign with PENDLE.
 
-A campaign always targets one market, is funded in a single **reward token** chosen by the protocol, and runs from its start until that market matures. It rewards **both sides of the market at once**:
+Three choices set a campaign:
 
-- a **YT reward** that ramps **up** as TVL grows — the *growth engine*, and
-- a **PT reward** that ramps **down** as TVL grows — the *bootstrap counter-lever*.
-
-Both rewards accrue continuously to the market's holders and are paid out through Pendle's standard Merkle distribution, exactly like other external incentives.
-
-## The Two Reward Curves
-
-A DIC campaign is defined by an **End Target** TVL — the liquidity level the campaign is calibrated for — and a small set of reward rates. The current TVL's position along the curve is:
-
-```Math
-progress = clamp( TVL / End Target , 0 , 1 )
-```
-
-The two reward APRs are simple linear functions of that progress:
-
-```Math
-YT reward APR = ytMin + (ytMax − ytMin) × progress          (ramps up)
-PT reward APR = ptMax × (1 − progress)                       (ramps down, floored at 0)
-```
-
-![DIC reward curves](/pendle-docs/imgs/ProtocolMechanics/dic_reward_curves.svg "The two DIC reward curves")
-
-**Intuition:**
-- **YT (growth engine).** When the pool is small the YT reward is low; as TVL climbs toward the End Target the YT reward rises to `ytMax`. This pulls in more liquidity precisely as the campaign gains traction.
-- **PT (bootstrap counter-lever).** When the pool is empty the PT reward is at its maximum (`ptMax`), giving the very first depositors an outsized fixed-yield sweetener. As TVL climbs, the PT reward decays to zero — the market no longer needs the extra push once it is deep.
-
-| Pool state | `progress` | YT reward APR | PT reward APR |
-|---|---|---|---|
-| Empty pool (TVL = 0) | 0 | `ytMin` | `ptMax` |
-| Halfway to End Target | 0.5 | `ytMin + ½(ytMax − ytMin)` | `½ ptMax` |
-| At (or beyond) End Target | 1 | `ytMax` | 0 |
-
-The curve is fixed by the End Target alone and never changes for the life of the campaign — only the market's TVL moves along it.
-
-## The Ratchet
-
-If the reward rate simply tracked live TVL, a brief liquidity spike (or a whale entering and leaving) would make the advertised APR flicker. DIC prevents this with a **ratchet**.
-
-![The DIC ratchet](/pendle-docs/imgs/ProtocolMechanics/dic_ratchet.svg "The ratchet follows the confirmed high-water-mark")
-
-Both reward APRs are driven by a **confirmed TVL high-water-mark** rather than by the instantaneous TVL. A new TVL level only lifts the high-water-mark after it has been *sustained for a dwell period* (a few hours by default), so an unsustained spike cannot inflate the rate. Because the high-water-mark only ever moves up:
-
-- the **YT reward APR is monotonically non-decreasing** — once earned, the growth-engine rate never falls back, even if TVL retreats; and
-- the **PT reward APR is monotonically non-increasing** — the bootstrap reward decays as the pool grows and **cannot be revived** by letting TVL fall again.
-
-The *rate* is sticky, but *emission* still tracks reality: emission is `reward APR × current TVL`, so a smaller pool still pays proportionally less in absolute terms. The ratchet only fixes the rate the curve reads, not the base it is applied to.
-
-## Funded Cap and Committed Budget
-
-The End Target fixes the *shape* of the curve. A separate **Funded Cap** decides how far *up* that curve the campaign is actually funded. The Cap is always at or below the End Target, and it mirrors the market's **on-chain SY supply cap** — the protocol funds rewards for exactly the liquidity the market is allowed to hold.
-
-- TVL **up to the Cap** accrues rewards.
-- TVL **beyond the Cap** is *unfunded* — it earns no DIC reward.
-
-### The worst-case budget
-
-Because both rewards move with the ratcheted high-water-mark, the most a campaign can ever owe in a period is bounded. The controller funds against that **worst case**, evaluated at the TVL that maximises joint (YT + PT) spend:
-
-```Math
-worst-case TVL  h* = clamp(  (ytMin + ptMax) × End Target
-                             ─────────────────────────────── ,  0 , Cap )
-                              2 × ( ptMax − (ytMax − ytMin) )
-
-Total budget = h* × ( YT reward APR(h*) + PT reward APR(h*) ) × (days-to-maturity / 365)
-```
-
-![DIC worst-case budget](/pendle-docs/imgs/ProtocolMechanics/dic_worst_case.svg "Worst-case budget sits at the joint-spend peak")
-
-The joint peak `h*` matters because YT and PT can both pay at the same TVL: charging only at the End Target (where PT reward is 0) would under-fund the campaign whenever that joint peak sits in the interior of the curve. When the YT ramp is steep enough that `ptMax ≤ ytMax − ytMin`, joint spend only ever increases with TVL and the worst case simply sits at the Cap.
-
-**The Cap is the input; the budget is derived from it.** A protocol declares the Cap it will support (matching its on-chain SY cap), and the **Total budget** — the reward tokens needed to honour the worst case for the whole campaign window — follows directly. For convenience the app also runs this in reverse: a protocol can enter the budget it is willing to commit and be shown the Cap that budget unlocks before committing to it.
-
-## Funding Lifecycle
-
-A DIC campaign is **not** fully pre-paid. It runs on a topped-up runway, which keeps a protocol's capital efficient while still guaranteeing solvency.
-
-- **Entry deposit.** Before a campaign may start paying, it must hold **one epoch's ceiling plus 10% of the Total budget**: the most one week can cost at the Funded Cap, plus a margin. It never has to hold more than the Total budget, and near maturity the requirement shrinks to the most the remaining time can cost. This is the entry ticket that stops a campaign from advertising a rate it has not funded.
-- **Minimum funding required.** At any moment the campaign must hold what it has already paid out and owes, plus the same runway: one epoch's ceiling plus 10% of the Total budget (capped at the most the time left to maturity can cost), and never more than the Total budget in all. The epoch ceiling uses the Cap-based worst case, so the campaign stays solvent even if TVL runs to the Cap during the coming epoch.
-- **Top-ups.** A protocol can add reward tokens at any time, including through a shareable public deposit link that requires only a connected wallet.
-- **Auto pause / resume.** If holdings fall below the minimum funding required, the campaign automatically **pauses** and stops accruing rewards; a top-up brings it back. A campaign can also be paused if its on-chain SY cap and the campaign's Cap fall out of sync, or manually by an operator.
-
-## How Rewards Are Distributed
-
-DIC accounting is done in **SY units**, not USD. Every campaign pins a single conversion rate, `rewardTokenPerSy`, when it is created, and all emission is converted from SY into the reward token through that one rate. This makes the funding guarantee exact — the amount owed and the amount deposited are always the same unit — at the cost of the displayed rate being **nominal** (a holder's realised USD APR also moves with the SY and reward-token prices, which the pinned rate deliberately does not track).
-
-Rewards accrue continuously to a holder as `balance × side reward APR(TVL) × time`, are summed per epoch, and are published to the same Merkle distribution pipeline Pendle uses for other campaign rewards, so holders claim them the usual way.
-
-Crucially, the reward reaches the **economic owner** of the position, not merely the direct token holder — PT that sits inside an LP position, or is looped into a money market, is attributed to the underlying holder rather than to the intermediary contract.
-
-## How Rewards Appear in the App
-
-DIC rewards surface as first-class parts of a market's advertised yield:
-
-- The **YT reward** is added to the market's YT / long-yield APY — it shows up in the hero YT APY figure, the breakdown tooltip, and the historical yield chart as a Pendle-campaign incentive.
-- The **PT reward** is shown under the market's **PT Yield / Fixed APY** as an *extra incentive*, labelled with the reward token, and is included in the aggregate "My APY" figures.
-
-In both cases the badge identifies the reward as coming from a Pendle campaign on that pool, distinct from the asset's own underlying yield.
-
-## Worked Example
-
-*A protocol runs a 10-week DIC campaign on a market with an End Target of ≈$100M and a Funded Cap of $100M (funding the whole curve). Reward rates: YT ramps 1% → 2%, PT ramps 5% → 0%. The reward token is priced at campaign creation via `rewardTokenPerSy`.*
-
-Since `ptMax (5%) > ytMax − ytMin (1%)`, the joint-spend peak is interior:
-
-```Math
-h* = (ytMin + ptMax) × End Target / ( 2 × (ptMax − (ytMax − ytMin)) )
-   = (1% + 5%) × $100M / ( 2 × (5% − 1%) )
-   = $75M
-```
-
-At `h* = $75M` (75% of the way to the End Target):
-
-- YT reward APR = `1% + (2% − 1%) × 0.75` = **1.75%**
-- PT reward APR = `5% × (1 − 0.75)` = **1.25%**
-- Joint reward APR = **3.00%**
-
-```Math
-Total budget ≈ $75M × 3.00% × (70 / 365) ≈ $431,500  (in reward-token value)
-```
-
-So the protocol must commit roughly **$431.5k** of the reward token for the full campaign, deposit at least **~$86k** (one epoch's ceiling of ~$43k plus 10% of the budget, ~$43k) before it can go live, and keep that same runway on hand, on top of what it has paid out, as the campaign runs. Early depositors enjoy the full 5% PT sweetener while the pool is small; as liquidity approaches the End Target the PT reward fades and the YT reward climbs to its 2% maximum.
-
-## Parameters at a Glance
-
-| Parameter | Meaning |
+| Choice | Options |
 |---|---|
-| **End Target** | The TVL the reward curve is calibrated for; fixes the curve shape. |
-| **Funded Cap** | How far up the curve the campaign is funded (≤ End Target); mirrors the market's on-chain SY supply cap. TVL beyond it is unfunded. |
-| **`ytMin` / `ytMax`** | YT reward APR at TVL 0 and at the End Target (ramps up). |
-| **`ptMax`** | PT reward APR at TVL 0 (ramps down to 0 at the End Target). |
-| **Reward token** | The token the protocol funds and holders are paid in. |
-| **`rewardTokenPerSy`** | The SY → reward-token conversion, pinned at creation. |
-| **Maturity (weeks)** | Campaign duration, from start to the market's maturity. |
-| **Total budget** | Reward tokens needed to honour the worst case up to the Cap (derived from the Cap). |
-| **Minimum funding required** | Reward tokens the campaign must hold right now to keep paying (paid out and owed to date + next epoch's ceiling + 10% of the Total budget, never more than the Total budget). |
-
----
-
-
-# Buyer Rewards
-
-A **Buyer Reward** campaign pays an extra APR to wallets that **buy** PT or YT on one Pendle market. A protocol funds the campaign with one **reward token**. Each week, the campaign pays up to a **weekly cap**, and the earliest buys fill the cap first.
-
-One campaign covers one side: PT or YT. A market can run one PT campaign and one YT campaign at the same time.
+| **What earns** | PT, YT or LP |
+| **Who earns** | [Buyers only](#buyers-only), or [all holders](#all-holders). On LP, every LP holder earns. |
+| **How the APR behaves** | [Variable, Capped or Fixed](#rate-modes). LP takes Variable only. |
 
 ## How It Works
 
-1. A protocol deposits the reward budget and sets a reward APR.
-2. Wallets buy PT or YT. Each buy joins a queue, in buy order.
-3. Each week, the budget and the APR set a cap. The oldest buys fill the cap first.
-4. Units in cap earn the reward APR. Units past the cap wait and earn nothing.
-5. Budget that a week does not spend raises the cap of later weeks. In an [auto-extend](#auto-extend) campaign, it pays for more weeks.
-6. Buyers claim their rewards after each week ends.
+1. A protocol picks the three choices, a weekly budget, and for Capped or Fixed a reward APR. It deposits the budget.
+2. Eligible units earn every hour, at the APR their rate mode gives. The week starts on Thursday 00:00 UTC.
+3. Budget that a week does not spend raises the budget of later weeks. In an [auto-extend](#auto-extend) campaign, it pays for more weeks.
+4. Earners claim their rewards after each week ends.
 
-## What Counts as a Buy
+## Who Earns
 
-Only units that a wallet **bought** earn. Units that a wallet minted, or received from another wallet, do not earn.
+### Buyers only
+
+Only units that a wallet **bought** earn. Units that a wallet minted, or received from another wallet, do not earn. Minting is free and carries no risk, so paying minters adds no new liquidity and dilutes the wallets that bought.
 
 | Action | Earns? |
 |---|---|
 | Buy PT or YT in any form | Yes |
 | Mint PT + YT, then sell the YT | Yes, the PT counts as bought |
+| Supply bought PT to a whitelisted money market | Yes |
 | Mint PT + YT and keep both | No |
 | Provide liquidity with PT | No, PT inside an LP position does not earn |
 
-Units bought **before** the campaign starts also earn. The queue starts at the market's launch, so an early buyer holds an early place.
+Units bought **before** the campaign starts also earn. The record of buys starts at the market's launch, so on a [Fixed](#fixed-the-queue) campaign an early buyer holds an early place.
 
-## Cap, Queue and Rollover
+### All holders
 
-An in-cap unit earns the **reward APR** `a` on its notional value, not on the price paid: one PT or YT counts as one unit of the accounting asset, the asset that one PT redeems for at maturity.
+Every unit held earns, minted and received units included.
 
-**Weekly cap.** The **weekly budget** `W` and `a` set the **base cap** `C₀`: the USD value of buys that one week can pay. `P_reward` is the reward token's USD price at the start of the week.
+| Position | Earns? |
+|---|---|
+| PT in a wallet, minted PT included | Yes |
+| PT supplied to a whitelisted money market | Yes |
+| PT inside an LP position | No |
+| YT in a wallet, minted YT included (also from the keep-YT zap) | Yes |
+| LP, on an LP campaign | Yes |
+
+## Rate Modes
+
+Each mode turns the week's budget `B` into an APR on the eligible units. The APR is on notional value, not on the price paid: one PT or YT counts as one unit of the accounting asset, the asset that one PT redeems for at maturity. On an LP campaign, the APR is on the value of the LP.
+
+| Mode | APR of an eligible unit | When more units join |
+|---|---|---|
+| **Variable** | `B` shared by all eligible units | The APR drops for everyone. Nothing waits. |
+| **Capped** | The APR ceiling `a`, while `B` covers it | Past the cap, the APR drops for everyone. Nothing waits. |
+| **Fixed** | The reward APR `a`, inside the cap | Past the cap, the newest units wait and earn nothing. |
+
+```Math
+Variable:   APR = B × P_reward / ( eligible value × 7/365 )
+Capped:     APR = min( a , Variable APR )
+Fixed:      APR = a on the units in cap, 0 on the rest
+```
+
+`P_reward` is the reward token's USD price, and the eligible value prices each unit at the accounting asset's USD price. Both prices are set at the start of the week, and every hour of the week pays at them. Each hour pays up to 1/168 of `B`, shared by the units eligible in that hour, so a Variable or Capped APR moves hour by hour.
+
+**Cap.** On Capped and Fixed, the **cap** is the eligible value at which `B` pays exactly `a`. With `B` = `W`, the weekly budget, it is the **base cap** `C₀`:
 
 ```Math
 C₀ = W × P_reward / ( a × 7/365 )
@@ -958,15 +846,30 @@ C₀ = W × P_reward / ( a × 7/365 )
 
 The protocol can set `C₀` instead of `W`, and Pendle then works out `W` at the reward token price on the day the campaign is created.
 
-**Queue.** The [eligible units](#what-counts-as-a-buy) of all wallets sit in one queue as **lots**, in buy order. The cap fills from the front: those units earn, the rest wait and earn nothing. New units join at the back. Removed units leave the wallet's oldest lots first, so a partial sell gives up its best place.
+### Example
 
-**Rollover.** In a fixed campaign, budget that a week does not spend goes into a **pot**. The pot raises the cap of the weeks left, up to the **cap ceiling** `m × W` (default `m` = 3):
+A campaign pays `W` = 3,000 USDC a week. On Capped and Fixed, `a` is about 3.13%, so the cap is \$5M. The asset is at \$1.
+
+| Eligible value | Variable | Capped | Fixed |
+|---|---|---|---|
+| \$4M | 3.91% on all, pays 3,000 USDC | 3.13% on all, pays 2,400 USDC | 3.13% on all, pays 2,400 USDC |
+| \$10M | 1.56% on all, pays 3,000 USDC | 1.56% on all, pays 3,000 USDC | 3.13% on the first \$5M, 0% on the rest, pays 3,000 USDC |
+
+At \$4M, Capped and Fixed leave 600 USDC unspent, and it [rolls over](#rollover).
+
+### Rollover
+
+Budget that a week does not spend goes into a **pot**. The pot raises the budget of the weeks left:
 
 ```Math
-cap of a week = W + pot ÷ weeks left          (in the reward token)
+B = W + pot ÷ weeks left          (in the reward token)
 ```
 
-### Example
+On Capped and Fixed, `B` never passes the **cap ceiling** `m × W` (default `m` = 3), and a larger `B` raises the cap. A Variable campaign spends all of `B` whenever any unit is eligible, so only hours with no eligible unit add to its pot. An [auto-extend](#auto-extend) campaign has no pot.
+
+### Fixed: the Queue
+
+On a Fixed campaign, the eligible units of all wallets sit in one queue as **lots**, in the order they arrived: buys on a buyers-only campaign, and buys, mints and transfers in on an all-holders campaign. The cap fills from the front: those units earn, the rest wait and earn nothing. New units join at the back. Removed units leave the wallet's oldest lots first, so a partial sell gives up its best place.
 
 A PT campaign pays `W` = 3,000 USDC a week for 5 weeks, so the protocol deposits 15,000 USDC. Its base cap `C₀` is \$5M, so 1M in-cap PT earns 600 USDC a week: an `a` of about 3.13%, with the asset at \$1. Each action happens at the start of its week, and both figures count budget as the USD of PT it pays for.
 
@@ -980,13 +883,13 @@ A PT campaign pays `W` = 3,000 USDC a week for 5 weeks, so the protocol deposits
 
 ## Auto-extend
 
-A protocol can create a campaign with **auto-extend** on. The campaign then runs past its picked end date, one week at a time, while its deposit lasts.
+A protocol can create a PT or YT campaign with **auto-extend** on. The campaign then runs past its picked end date, one week at a time, while its deposit lasts. LP campaigns and Variable all-holder YT campaigns pay a set total between their dates, so auto-extend and the cap ceiling do not apply to them.
 
-**Picked weeks.** The protocol picks a start and an end date, as for a fixed campaign. The picked weeks set the minimum deposit.
+**Picked weeks.** The protocol picks a start and an end date, as for any campaign. The picked weeks set the minimum deposit.
 
-**Extension.** In the last day before the end date, Pendle moves the end date one week later. If maturity comes first, the end date moves to maturity. Pendle adds a week only when some deposit is left. It adds no week when another Buyer Reward campaign on the same side overlaps it, or when the market has a [DIC](./DynamicIncentives) campaign.
+**Extension.** In the last day before the end date, Pendle moves the end date one week later. If maturity comes first, the end date moves to maturity. Pendle adds a week only when some deposit is left. It adds no week when another campaign of the same kind (the same side, and the same who-earns) overlaps it, or when the market has a Dynamic Incentive campaign.
 
-**Weekly budget.** An auto-extend week pays up to `W`. When the deposit left is below `W`, the week pays only the deposit left, and its cap uses that budget in place of `W`:
+**Weekly budget.** An auto-extend week pays up to `W`. When the deposit left is below `W`, the week pays only the deposit left. On Capped and Fixed, its cap uses that budget in place of `W`:
 
 ```Math
 cap of a week = budget × P_reward / ( a × 7/365 )
@@ -1000,11 +903,11 @@ cap of a week = budget × P_reward / ( a × 7/365 )
 
 - The campaign already ends at the market's maturity.
 - No deposit is left for another week.
-- Another Buyer Reward campaign on the same side overlaps the next week.
+- Another campaign of the same kind overlaps the next week.
 
 ### Auto-extend example
 
-Take the PT campaign of the [example](#example) above, with auto-extend on. The protocol picks 2 weeks and deposits 7,500 USDC. The market matures in 10 weeks, and 1M in-cap PT still earns 600 USDC a week.
+Take the Fixed PT campaign of the [queue example](#fixed-the-queue), with auto-extend on. The protocol picks 2 weeks and deposits 7,500 USDC. The market matures in 10 weeks, and 1M in-cap PT still earns 600 USDC a week.
 
 - **Week 1: under the cap.** 3.5M PT is in cap, so the week pays 2,100 USDC.
 - **Week 2: the cap fills.** 5M PT is in cap, so the week pays the full 3,000 USDC. In the last day of week 2, Pendle adds week 3.
@@ -1015,38 +918,43 @@ The three weeks pay 2,100 + 3,000 + 2,400 = 7,500 USDC: the full deposit.
 
 ## How Rewards Are Paid
 
-The campaign pays once a week, in the reward token. After each week ends, its rewards go into Pendle's standard Merkle distribution.
+A PT or YT campaign accrues every hour and pays once a week, in the reward token. An LP campaign and a Variable all-holder YT campaign pay per Thursday-to-Thursday window, in proportion to what each wallet held over the window. Either way, the rewards go into Pendle's standard Merkle distribution.
 
-Buyers claim them from the [Pendle Dashboard](https://app.pendle.finance/trade/dashboard/overview), together with their other yield and rewards. The [Claim](../../AppGuide/Claim) guide shows the steps. A buyer does not need to claim each week: unclaimed rewards add up.
+On an all-holder YT campaign, Pendle takes its YT [fee](./Fees) from the rewards, as it does on every reward that YT earns. A buyers-only campaign pays no fee.
+
+Earners claim from the [Pendle Dashboard](https://app.pendle.finance/trade/dashboard/overview), together with their other yield and rewards. The [Claim](../../AppGuide/Claim) guide shows the steps. Nobody needs to claim each week: unclaimed rewards add up.
 
 ## How Rewards Appear in the App
 
-The app adds the reward APR to the APY of the side that the campaign covers:
+The app adds the campaign's APR to the APY of the side it covers:
 
 - **PT campaign.** An extra APY beside the PT Fixed APY.
 - **YT campaign.** An extra APY beside the YT Long Yield APY. The Underlying APY chart for YT also includes it.
 
-The app shows the APR of in-cap units. Units past the cap earn nothing until they move into the cap.
+On Variable and Capped, the APR shown is what the last hour paid, updated hourly. On Fixed, it is the reward APR of in-cap units.
 
 ## For Protocols
 
 - **Deposit.** Deposit the full budget: `W` × the number of weeks. Rewards start when the deposit is complete. With [auto-extend](#auto-extend), this is the minimum: the protocol can set a larger total at creation, up to `W` × the weeks to maturity.
 - **Leftover.** Budget that no week spends stays in the campaign. Withdraw it after the campaign ends and its last week is paid.
-- **One campaign per side.** A market runs at most one PT campaign and one YT campaign at a time.
-- **No overlap with DIC.** A market with a [DIC](./DynamicIncentives) campaign, also a draft or a paused one, cannot get a new Buyer Reward campaign until the DIC campaign ends.
+- **One campaign of each kind.** A market runs at most one campaign at a time for each side and who-earns: for example, one PT buyers-only campaign and one PT all-holders campaign.
+- **PENDLE match.** Every campaign counts as an External Incentive Campaign for the [co-incentive](./Incentives#co-incentives) match.
+- **Dynamic Incentives.** Dynamic Incentive campaigns take no new campaigns. One that is already live runs to maturity. A market with a Dynamic Incentive campaign, also a draft or a paused one, cannot get a new PT or YT campaign until it ends.
 - **End date.** The campaign ends at or before the market's maturity.
 
 ## Parameters at a Glance
 
 | Parameter | Meaning |
 |---|---|
-| **Side** | PT or YT. |
-| **Reward token** | The token the protocol deposits and buyers receive. |
-| **Reward APR (`a`)** | The APR on the notional value of in-cap units. |
+| **What earns** | PT, YT or LP. |
+| **Who earns** | Buyers only, or all holders. LP: every LP holder. |
+| **Rate mode** | Variable, Capped or Fixed. LP: Variable only. |
+| **Reward token** | The token the protocol deposits and earners receive. |
+| **Reward APR (`a`)** | Fixed: the APR of in-cap units. Capped: the APR ceiling. Not used on Variable. |
 | **Weekly budget (`W`)** | What one week can pay, in the reward token. |
-| **Base cap (`C₀`)** | The USD value of buys that `W` pays at APR `a` for one week. |
-| **Cap ceiling (`m`)** | The cap never passes `m × W`. Default 3. Not used with auto-extend. |
-| **Auto-extend** | On or off. When on, the campaign adds one week at a time after its end date, while the deposit lasts. |
+| **Base cap (`C₀`)** | Capped and Fixed: the eligible value that `W` pays at APR `a` for one week. |
+| **Cap ceiling (`m`)** | Capped and Fixed: a week's budget never passes `m × W`. Default 3. Not used with auto-extend. |
+| **Auto-extend** | PT and YT campaigns: on or off. When on, the campaign adds one week at a time after its end date, while the deposit lasts. |
 
 ---
 
