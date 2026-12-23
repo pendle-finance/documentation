@@ -12,9 +12,18 @@ Pendle Priority 是面向在 Pendle 上持有 100 万美元或以上用户的专
 
 ## 资格
 
-您的 PT、YT 和 LP 持仓合计达到 **100 万美元或以上**。达到该金额后，您将被标记为 Priority 用户。
+您需要在同一个钱包中持有 **100 万美元或以上**的 Pendle 资产。无需申请：使用达到该金额的钱包登录后，该钱包会自动成为 Priority 钱包。
 
-连接钱包后，Priority 中心会显示您当前的余额，以及距离 100 万美元还差多少。
+以下资产会计入 100 万美元，并按 Pendle 支持的所有链合并计算：
+
+- PT（包括跨链到其他链的 PT）
+- YT
+- LP
+- SY
+
+sPENDLE 不计入。不同钱包的余额不会合并计算。
+
+连接钱包并登录后，Priority 中心会显示您当前在各条链上的余额，以及距离 100 万美元还差多少。
 
 基金和机构也可以通过 [Priority 申请表](https://app.pendle.finance/priority-signup) 申请加入。
 
@@ -30,18 +39,22 @@ Priority 用户的[应用内聊天](./InAppChat.md#priority-chat)中会出现「
 
 ### 每周报告
 
-Priority 中心每周会发布一份关于 Pendle 市场的新报告。
+每周一，Priority 中心会更新一份关于您 Pendle 投资组合的新报告，内容包括投资组合价值、综合 APY、未领取的奖励以及即将到期的持仓。您也可以查看往期报告。
 
 ### 个性化洞察
 
 Priority 中心还会显示针对您持仓的洞察，例如您的 PT、YT 和 LP 持仓。
 
+### Priority 专属活动
+
+部分活动仅面向 Priority 用户。每个活动都有各自的规则和截止日期，参与前请先阅读活动页面。
+
 ## 如何加入
 
 1. 打开 [Priority 中心](https://app.pendle.finance/priority)。
 2. 连接钱包并登录。
-3. 查看您的余额。当您的 PT、YT 和 LP 持仓合计达到 100 万美元或以上时，即可解锁权益。
-4. 填写 [申请表](https://app.pendle.finance/priority-signup)，提供您的姓名、Telegram 账号，以及（如适用）您所在的机构。Priority 团队会与您联系，您将获得：
+3. 查看您的余额。余额达到 100 万美元后，即可解锁权益。
+4. 填写 [申请表](https://app.pendle.finance/priority-signup)，提供您的姓名、最符合您的身份（例如基金经理或交易员）、所属基金或机构，以及 Telegram 账号。所有字段均为必填。仅提交申请表不会解锁权益。Priority 团队会与您联系，您将获得：
    - 除应用内聊天外，还可通过 Telegram 直接联系 Pendle 团队
    - Pendle Print：我们的每周洞察系列
 
