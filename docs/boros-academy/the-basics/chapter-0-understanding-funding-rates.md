@@ -39,6 +39,8 @@ On Hyperliquid, funding rates are settled _**every hour**_, so a 0.0013% rate (p
 * A trader with a \$100,000 long position in BTCUSD on Hyperliquid will have to pay _\$100,000 x 0.0013% = \$1.30_ every hour (assuming funding rate remains).
 * A trader with a \$100,000 short position in BTCUSD on Hyperliquid will earn \$1.30 every hour (assuming funding rate remains).
 
+To compare rates quoted over different intervals, calculate payments over the same period. If the notional stays at \$100,000 and the funding rate stays at 0.0013% per hour, the short receives \$31.20 across 24 settlements. An illustrative 0.0104% every eight hours gives the same total across three settlements. These amounts exclude trading costs. Actual funding rates and position notionals can change at each settlement.
+
 <figure><img src="/boros-academy/imgs/image (46).png" alt="" /><figcaption><p><em>Source:</em> <a href="https://www.coinglass.com/funding/BTC"><em>CoinGlass</em></a></p></figcaption></figure>
 
 The example above is an illustration of how funding rates can vary greatly between exchanges. The rates can exhibit significant volatility, often exceeding the volatility of the underlying asset’s price.
@@ -59,7 +61,7 @@ Here are some examples of how funding rates can be utilized to enhance your trad
 
 Many traders rely on funding rates as an indicator of market sentiment.
 
-For example, a positive funding rate in ETHUSDT tells us that there are more traders in long positions, and that the market is bullish. However, an _overly_ positive funding _**may**_ point to ETH being overbought.
+A positive ETHUSDT funding rate means long positions pay short positions. It can reflect a perpetual premium or stronger demand for long exposure. The rate alone cannot tell you how many traders hold positions on either side.
 
 Funding rates are a reflection of collective market behavior. Leveraging this information might help you frame your market outlook.
 
